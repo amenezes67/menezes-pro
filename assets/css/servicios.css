@@ -154,3 +154,21 @@
 .home-carousel > .home-kn { flex: 0 0 min(340px, 82vw); scroll-snap-align: start; min-height: 220px; }
 .home-section .svc-cta { margin-top: 18px; }
 .home .svc-nav { display: flex; }
+
+/* El sitio define main como fila (flex). Las páginas nuevas se apilan en columna. */
+body.svc main { display: block; padding: 0; }
+body.svc main.home { padding: 0; }
+body.svc .home-section,
+body.svc .home-hero,
+body.svc .svc-stage { width: 100%; }
+@media (max-width: 720px) {
+  .svc-top { padding: 14px 18px; gap: 10px 16px; }
+  .svc-nav { gap: 4px 14px; }
+  .svc-tools { width: 100%; justify-content: space-between; margin-left: 0; }
+  .home-section { padding: 52px 18px 0; }
+  .home-head { align-items: start; }
+  .home-arrows { display: none; }
+  .home-carousel { scroll-snap-type: x mandatory; }
+  .home-carousel > .home-kn { flex-basis: 84vw; }
+  .svc-grid, .areas { grid-template-columns: 1fr; }
+}
