@@ -22,12 +22,65 @@
 </header>
 <main class="svc-stage" data-stage>
   <section class="svc-hero">
-    <p class="svc-kicker">01</p>
     <h1>Gestão de Projetos</h1>
     <p class="svc-lead">PMO, planejamento, riscos, custos, EVM e desempenho de projetos.</p>
     <p class="svc-hint">Escolha uma área para ver o detalhe.</p>
   </section>
-  <section class="svc-grid" aria-label="Gestão de Projetos"><article class="svc-card"><h2><a class="svc-link" href="/pt/servicos/gestao-de-projetos/pmo/" data-open>PMO</a></h2><p>Governança, métodos padrão e acompanhamento do portfólio.</p></article><article class="svc-card"><h2><a class="svc-link" href="/pt/servicos/gestao-de-projetos/riscos/" data-open>Riscos</a></h2><p>Registro, análise de probabilidade e impacto e respostas.</p></article><article class="svc-card"><h2><a class="svc-link" href="/pt/servicos/gestao-de-projetos/cronograma/" data-open>Cronograma</a></h2><p>EAP, caminho crítico, dependências e nivelamento de recursos.</p></article><article class="svc-card"><h2><a class="svc-link" href="/pt/servicos/gestao-de-projetos/custos/" data-open>Custos</a></h2><p>Linhas de base, estimativas e controle orçamentário.</p></article><article class="svc-card"><h2><a class="svc-link" href="/pt/servicos/gestao-de-projetos/evm/" data-open>Valor agregado (EVM)</a></h2><p>EV, PV, AC, CPI e SPI para medir o desempenho real.</p></article><article class="svc-card"><h2><a class="svc-link" href="/pt/servicos/gestao-de-projetos/referencial-pmi/" data-open>Referencial PMI</a></h2><p>PMBOK, áreas de conhecimento e maturidade OPM3.</p></article></section>
+  <section class="svc-grid" aria-label="Gestão de Projetos"><article class="svc-card" data-card>
+  <button class="svc-head" type="button" aria-expanded="false" aria-controls="p-pmo">
+    <h2>PMO</h2>
+    <p>Governança, métodos padrão e acompanhamento do portfólio.</p>
+    <span class="svc-plus" aria-hidden="true"></span>
+  </button>
+  <div class="svc-panel-wrap" id="p-pmo" role="region" aria-label="PMO">
+    <div class="svc-panel-inner"><p class="svc-lead">O escritório de projetos define como o trabalho é feito e medido em toda a organização.</p><ul class="svc-points"><li>Métodos, modelos e papéis padrão para todos os projetos.</li><li>Acompanhamento do portfólio e dos riscos transversais.</li><li>Relatórios comparáveis para patrocinadores e comitês.</li></ul></div>
+  </div>
+</article><article class="svc-card" data-card>
+  <button class="svc-head" type="button" aria-expanded="false" aria-controls="p-riscos">
+    <h2>Riscos</h2>
+    <p>Registro, análise de probabilidade e impacto e respostas.</p>
+    <span class="svc-plus" aria-hidden="true"></span>
+  </button>
+  <div class="svc-panel-wrap" id="p-riscos" role="region" aria-label="Riscos">
+    <div class="svc-panel-inner"><p class="svc-lead">Identificar riscos cedo custa muito menos do que reagir depois que ocorrem.</p><ul class="svc-points"><li>Registro único com responsável e data de revisão por risco.</li><li>Análise qualitativa (probabilidade × impacto) e quantitativa quando necessário.</li><li>Respostas: evitar, transferir, mitigar ou aceitar.</li><li>Monitoramento com condições de disparo.</li></ul></div>
+  </div>
+</article><article class="svc-card" data-card>
+  <button class="svc-head" type="button" aria-expanded="false" aria-controls="p-cronograma">
+    <h2>Cronograma</h2>
+    <p>EAP, caminho crítico, dependências e nivelamento de recursos.</p>
+    <span class="svc-plus" aria-hidden="true"></span>
+  </button>
+  <div class="svc-panel-wrap" id="p-cronograma" role="region" aria-label="Cronograma">
+    <div class="svc-panel-inner"><p class="svc-lead">Um cronograma útil mostra qual atividade define a data de término.</p><ul class="svc-points"><li>Estrutura analítica do projeto até os pacotes de trabalho.</li><li>Dependências lógicas e caminho crítico.</li><li>Nivelamento de recursos e cenários de compressão.</li></ul></div>
+  </div>
+</article><article class="svc-card" data-card>
+  <button class="svc-head" type="button" aria-expanded="false" aria-controls="p-custos">
+    <h2>Custos</h2>
+    <p>Linhas de base, estimativas e controle orçamentário.</p>
+    <span class="svc-plus" aria-hidden="true"></span>
+  </button>
+  <div class="svc-panel-wrap" id="p-custos" role="region" aria-label="Custos">
+    <div class="svc-panel-inner"><p class="svc-lead">Um orçamento só serve quando é comparado com o gasto e com o entregue.</p><ul class="svc-points"><li>Estimativa análoga, paramétrica e ascendente.</li><li>Linha de base de custos e reserva de contingência.</li><li>Controle periódico com EVM: variações e índices.</li></ul></div>
+  </div>
+</article><article class="svc-card" data-card>
+  <button class="svc-head" type="button" aria-expanded="false" aria-controls="p-evm">
+    <h2>Valor agregado (EVM)</h2>
+    <p>EV, PV, AC, CPI e SPI para medir o desempenho real.</p>
+    <span class="svc-plus" aria-hidden="true"></span>
+  </button>
+  <div class="svc-panel-wrap" id="p-evm" role="region" aria-label="Valor agregado (EVM)">
+    <div class="svc-panel-inner"><p class="svc-lead">O EVM integra escopo, cronograma e custo em uma única medida de desempenho.</p><div class="svc-table-wrap"><table><thead><tr><th>Métrica</th><th>Sigla</th><th>Fórmula</th><th>Leitura</th></tr></thead><tbody><tr><td>Valor agregado</td><td>EV</td><td>% concluído × BAC</td><td>Trabalho realizado</td></tr><tr><td>Valor planejado</td><td>PV</td><td>Orçamento programado até a data</td><td>Trabalho previsto</td></tr><tr><td>Custo real</td><td>AC</td><td>Custo incorrido até a data</td><td>Dinheiro gasto</td></tr><tr><td>Variação de custo</td><td>CV</td><td>EV − AC</td><td>≥ 0 favorável</td></tr><tr><td>Variação de cronograma</td><td>SV</td><td>EV − PV</td><td>≥ 0 favorável</td></tr><tr><td>Índice de custo</td><td>CPI</td><td>EV ÷ AC</td><td>≥ 1 favorável</td></tr><tr><td>Índice de cronograma</td><td>SPI</td><td>EV ÷ PV</td><td>≥ 1 favorável</td></tr><tr><td>Estimativa no término</td><td>EAC</td><td>BAC ÷ CPI</td><td>Custo final projetado</td></tr><tr><td>Variação no término</td><td>VAC</td><td>BAC − EAC</td><td>Superávit ou déficit</td></tr><tr><td>Índice para o término</td><td>TCPI</td><td>(BAC − EV) ÷ (BAC − AC)</td><td>Eficiência necessária</td></tr></tbody></table></div></div>
+  </div>
+</article><article class="svc-card" data-card>
+  <button class="svc-head" type="button" aria-expanded="false" aria-controls="p-referencial-pmi">
+    <h2>Referencial PMI</h2>
+    <p>PMBOK, áreas de conhecimento e maturidade OPM3.</p>
+    <span class="svc-plus" aria-hidden="true"></span>
+  </button>
+  <div class="svc-panel-wrap" id="p-referencial-pmi" role="region" aria-label="Referencial PMI">
+    <div class="svc-panel-inner"><p class="svc-lead">A abordagem segue os padrões do Project Management Institute (PMI).</p><ul class="svc-points"><li>O PMBOK® organiza o trabalho em áreas de conhecimento e processos.</li><li>O OPM3® mede a consistência na entrega de projetos, programas e portfólios.</li><li>As recomendações se ajustam ao nível de maturidade da organização.</li></ul><h3 class="svc-sub">Áreas de conhecimento</h3><ul class="svc-chips"><li>Integração</li><li>Escopo</li><li>Cronograma</li><li>Custos</li><li>Qualidade</li><li>Recursos</li><li>Comunicações</li><li>Riscos</li><li>Aquisições</li><li>Partes interessadas</li></ul></div>
+  </div>
+</article></section>
   <section class="svc-gloss"><a href="https://claude.ai/artifact/58oaAyhfp3x6r2PEB4zCd9" target="_blank" rel="noopener">Glossário completo &rarr;</a><p>Termos por área de conhecimento e por anexo de padrão.</p></section>
 </main>
 <footer class="svc-foot"><p>© 2026 Menezes.PRO · Engineering · Project Management · Artificial Intelligence</p></footer>
