@@ -172,3 +172,36 @@ body.svc .svc-stage { width: 100%; }
   .home-carousel > .home-kn { flex-basis: 84vw; }
   .svc-grid, .areas { grid-template-columns: 1fr; }
 }
+
+/* Tarjetas con imagen de fondo: se acercan y se aclaran al pasar el mouse */
+.area-card.has-media { position: relative; overflow: hidden; isolation: isolate; min-height: 280px; transition: border-color .3s ease; }
+.area-card.has-media > .area-media {
+  position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.92) 100%), var(--img) center / cover no-repeat, #050505;
+  transform: scale(1);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+.area-card.has-media > .area-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(198,167,106,.0), rgba(198,167,106,.14));
+  opacity: 0; transition: opacity .5s ease;
+}
+.area-card.has-media > .area-number,
+.area-card.has-media > h2,
+.area-card.has-media > p { position: relative; z-index: 1; }
+.area-card.has-media > .svc-head { position: relative; z-index: 1; }
+.area-card.has-media > h2 { margin-top: auto; }
+.area-card.has-media:hover,
+.area-card.has-media:focus-within { border-color: var(--accent, #c6a76a); }
+.area-card.has-media:hover > .area-media,
+.area-card.has-media:focus-within > .area-media { transform: scale(1.08); filter: saturate(1.2) brightness(1.08); }
+.area-card.has-media:hover > .area-media::after,
+.area-card.has-media:focus-within > .area-media::after { opacity: 1; }
+.area-card.has-media:hover h2 a, .area-card.has-media:hover h2,
+.area-card.has-media:focus-within h2 { color: var(--accent-light, #e3c88e); }
+.area-card.has-media.is-open > .area-media { transform: scale(1.04); filter: brightness(.55); }
+.svc-area.has-media .svc-head { min-height: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .area-card.has-media > .area-media, .area-card.has-media > .area-media::after { transition: none; }
+  .area-card.has-media:hover > .area-media { transform: none; }
+}
