@@ -1,0 +1,19 @@
+# Worker que recibe la encuesta de primera visita y la envía por correo.
+# Requiere Email Routing activo en menezes.pro y contacto_web@menezes.pro verificado como destino.
+name = "menezes-visita"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "menezes.pro/api/visita", zone_name = "menezes.pro" },
+  { pattern = "www.menezes.pro/api/visita", zone_name = "menezes.pro" }
+]
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "contacto_web@menezes.pro"
+
+[vars]
+FROM_ADDRESS = "web@menezes.pro"
+TO_ADDRESS = "contacto_web@menezes.pro"
+ALLOWED_ORIGINS = "https://menezes.pro,https://www.menezes.pro"
