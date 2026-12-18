@@ -36,4 +36,18 @@
       history.back();
     }
   });
+
+  // Filtro de Conocimiento: muestra solo la categoría elegida, sin cambiar de página
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest && e.target.closest("[data-filter]");
+    if (!f) return;
+    var cat = f.getAttribute("data-filter");
+    var group = f.parentNode;
+    Array.prototype.forEach.call(group.querySelectorAll("[data-filter]"), function (b) {
+      b.setAttribute("aria-pressed", b === f ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-kn] [data-cat]"), function (c) {
+      c.hidden = !(cat === "all" || c.getAttribute("data-cat") === cat);
+    });
+  });
 })();

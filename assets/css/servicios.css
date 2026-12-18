@@ -93,3 +93,26 @@
 .svc-panel-inner h3.svc-sub { margin-top: 22px; }
 .svc-panel-inner .svc-points li { font-size: .98rem; }
 @media (prefers-reduced-motion: reduce) { .svc-panel-wrap, .svc-plus::before, .svc-plus::after { transition: none; } }
+
+/* Portada, conocimiento y navegación principal */
+.svc-nav { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.svc-nav a { color: var(--text-secondary, #c2c1bc); text-decoration: none; font-size: .95rem; padding: 6px 0; border-bottom: 1px solid transparent; }
+.svc-nav a:hover, .svc-nav a:focus-visible { color: var(--text-primary, #f4f3ef); border-bottom-color: var(--accent, #c6a76a); outline: none; }
+.svc-home .svc-hero { padding-bottom: 8px; }
+.svc-home .svc-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); max-width: 18ch; }
+.svc-section { margin-top: 72px; }
+.svc-h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 10px; font-weight: 700; letter-spacing: -.01em; }
+.svc-cta { display: inline-block; color: var(--accent-light, #e3c88e); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--accent, #c6a76a); padding-bottom: 2px; }
+.svc-cta:hover, .svc-cta:focus-visible { color: var(--text-primary, #f4f3ef); outline: none; }
+.svc-cta--ghost { border-bottom-color: transparent; color: var(--text-secondary, #c2c1bc); }
+.svc-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.svc-filter { font: inherit; font-size: .9rem; color: var(--text-secondary, #c2c1bc); background: transparent; border: 1px solid var(--surface-border, rgba(255,255,255,.16)); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.svc-filter[aria-pressed="true"] { color: #000; background: var(--accent, #c6a76a); border-color: var(--accent, #c6a76a); }
+.svc-filter:focus-visible { outline: 2px solid var(--accent-light, #e3c88e); outline-offset: 2px; }
+.svc-kn[hidden] { display: none; }
+.svc-kn h2 { font-size: 1.2rem; }
+.svc-kn p { font-size: .97rem; }
+.svc-tag { margin-top: 14px !important; font-size: .82rem !important; letter-spacing: .06em; color: var(--accent, #c6a76a) !important; }
+.svc-soon { color: var(--text-muted, #858580); margin-left: 8px; }
+.svc-muted { color: var(--text-muted, #858580) !important; }
+.svc-hero + .svc-filters { margin-top: 8px; }
