@@ -59,6 +59,8 @@
         .contact-card .item small { display: block; color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
         .contact-card a { color: var(--text-primary); border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
         .contact-card a:hover { color: var(--accent-light); }
+        .contact-photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 1px solid var(--surface-border); margin-bottom: 18px; display: block; }
+        .contact-qr { width: 180px; height: 180px; background: #fff; padding: 10px; display: block; margin-top: 6px; }
         .back { display: inline-block; margin-top: 44px; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.08em; }
         .back:hover { color: var(--accent-light); }
     </style>
@@ -95,6 +97,7 @@
                 <div class="contact-grid">
 
                     <article class="contact-card">
+                        <img class="contact-photo" src="/assets/img/contact/anderson-menezes.png" alt="Anderson Cézar de Menezes" width="112" height="112">
                         <p class="name">Anderson Cézar de Menezes</p>
                         <p class="role">Consultor Principal</p>
                         <a class="item" href="mailto:anderson@menezes.pro">
@@ -119,6 +122,11 @@
                         <a class="item" href="mailto:trader@menezes.pro">
                             <small>Email</small>trader@menezes.pro
                         </a>
+                    </article>
+
+                    <article class="contact-card">
+                        <h2>Escaneie para entrar em contato</h2>
+                        <img class="contact-qr" src="/assets/img/contact/contact-qr.png" alt="Código QR de contato da Menezes.PRO" width="180" height="180">
                     </article>
 
                 </div>
