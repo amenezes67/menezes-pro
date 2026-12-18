@@ -287,6 +287,10 @@
             letter-spacing: 0.16em;
         }
 
+        .area-card { position: relative; }
+.area-card .card-link { color: inherit; text-decoration: none; }
+.area-card .card-link::after { content: ""; position: absolute; inset: 0; }
+
         .area-card h2 {
             margin-bottom: 10px;
             font-size: 0.98rem;
