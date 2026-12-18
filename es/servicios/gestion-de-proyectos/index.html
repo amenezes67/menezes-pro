@@ -1,103 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Proyectos | Menezes.PRO</title>
-    <meta name="description" content="PMO, planificación, riesgos, costos, gestión del valor ganado (EVM) y desempeño de proyectos, alineados con los estándares del PMI.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://menezes.pro/es/servicios/gestion-de-proyectos/">
-    <link rel="alternate" hreflang="en" href="https://menezes.pro/services/project-management/">
-    <link rel="alternate" hreflang="es" href="https://menezes.pro/es/servicios/gestion-de-proyectos/">
-    <link rel="alternate" hreflang="pt" href="https://menezes.pro/pt/servicos/gestao-de-projetos/">
-    <link rel="stylesheet" href="/assets/css/site.css">
-    <style>
-:root{--bg:#000;--bg2:#101010;--surface:rgba(255,255,255,.045);--border:rgba(255,255,255,.16);--text:#f4f3ef;--text2:#c2c1bc;--muted:#858580;--accent:#c6a76a;--accent2:#e3c88e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
-a{color:var(--accent2)}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--border);gap:16px;flex-wrap:wrap}
-.topbar img{height:44px}
-.topbar a.back{color:var(--text2);text-decoration:none;font-size:.95rem}
-.wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;max-width:1200px;margin:0 auto;padding:32px 24px}
-aside{position:sticky;top:24px;align-self:start;border:1px solid var(--border);background:var(--bg2);border-radius:14px;padding:20px}
-aside p.navh{color:var(--accent);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
-aside ul{list-style:none;padding:0;margin:0 0 18px}
-aside li a{display:block;padding:8px 10px;border-radius:8px;color:var(--text2);text-decoration:none}
-aside li a:hover{background:var(--surface);color:var(--text)}
-.kicker{color:var(--accent);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
-h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:0 0 12px}
-.lead{color:var(--text2);font-size:1.15rem;margin:0 0 28px;max-width:70ch}
-section{margin:0 0 48px;scroll-margin-top:24px}
-h2{font-size:1.6rem;margin:0 0 14px;padding-top:6px;border-top:1px solid var(--border);padding-top:18px}
-p{color:var(--text2);max-width:72ch}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
-.card h3{margin:0 0 6px;font-size:1.02rem;color:var(--text)}
-.card p{margin:0;font-size:.95rem}
-.num{color:var(--accent);font-size:.78rem;letter-spacing:.12em}
-table{width:100%;border-collapse:collapse;font-size:.94rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-th{color:var(--accent);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:var(--bg2)}
-td{color:var(--text2)}
-td.f{font-family:ui-monospace,Consolas,monospace;color:var(--text)}
-.gloss{border:1px solid var(--accent);border-radius:14px;padding:20px;background:var(--surface)}
-.gloss a.btn{display:inline-block;margin-top:8px;padding:10px 18px;background:var(--accent);color:#000;border-radius:10px;text-decoration:none;font-weight:600}
-.lang{display:flex;gap:8px;margin-left:auto}
-.lang a{padding:6px 10px;border:1px solid var(--border);border-radius:8px;color:var(--text2);text-decoration:none;font-size:.85rem}
-.lang a.on{border-color:var(--accent);color:var(--accent2)}
-footer{border-top:1px solid var(--border);padding:24px 28px;color:var(--muted);font-size:.9rem;text-align:center}
-@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:18px}aside{position:static}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Proyectos | Menezes.PRO</title>
+<meta name="description" content="PMO, planificación, riesgos, costos, EVM y desempeño de proyectos.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://menezes.pro/es/servicios/gestion-de-proyectos/">
+<link rel="alternate" hreflang="en" href="https://menezes.pro/services/project-management/"><link rel="alternate" hreflang="es" href="https://menezes.pro/es/servicios/gestion-de-proyectos/"><link rel="alternate" hreflang="pt" href="https://menezes.pro/pt/servicos/gestao-de-projetos/">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/servicios.css">
+<script src="/assets/js/servicios.js" defer></script>
 </head>
-<body>
-<header class="topbar">
-    <a href="/es/"><img src="/assets/img/ui/logo-horizontal-dark.jpg" alt="Menezes.PRO"></a>
-    <a class="back" href="/es/">← Inicio</a>
-    <nav class="lang"><a href="/es/servicios/gestion-de-proyectos/" class="on" hreflang="es">ES</a><a href="/services/project-management/" hreflang="en">EN</a><a href="/pt/servicos/gestao-de-projetos/" hreflang="pt">PT</a></nav>
+<body class="svc"><header class="svc-top">
+  <a class="svc-brand" href="/es/"><img src="/assets/img/ui/logo-horizontal-dark.jpg" alt="Menezes.PRO"></a>
+  <nav class="svc-trail" aria-label="Ubicación"><a href="/es/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Gestión de Proyectos</span></nav>
+  <div class="svc-tools">
+    <a class="svc-back" href="/es/" data-back>&larr; Volver</a>
+    <nav class="svc-lang" aria-label="Idioma"><a href="/services/project-management/" hreflang="en">EN</a><a href="/es/servicios/gestion-de-proyectos/" hreflang="es" aria-current="true">ES</a><a href="/pt/servicos/gestao-de-projetos/" hreflang="pt">PT</a></nav>
+  </div>
 </header>
-<div class="wrap">
-<aside>
-    <p class="navh">Gestión de Proyectos</p>
-    <ul><li><a href="#scope">Alcance del servicio</a></li><li><a href="#evm">Valor ganado (EVM)</a></li><li><a href="#pmi">Marco PMI</a></li><li><a href="#areas">Áreas de conocimiento</a></li><li><a href="#gloss">Glosario</a></li></ul>
-</aside>
-<main>
-    <p class="kicker">01 · Servicios</p>
+<main class="svc-stage" data-stage>
+  <section class="svc-hero">
+    <p class="svc-kicker">01</p>
     <h1>Gestión de Proyectos</h1>
-    <p class="lead">PMO, planificación, riesgos, costos, EVM y desempeño de proyectos.</p>
-
-    <section id="scope">
-        <h2>Alcance del servicio</h2>
-        <div class="cards"><article class="card"><h3>Oficina de proyectos (PMO)</h3><p>Gobierno, métodos estándar, plantillas y seguimiento del portafolio.</p></article><article class="card"><h3>Planificación y cronograma</h3><p>Estructura de desglose del trabajo (EDT), lógica de red, ruta crítica y nivelación de recursos.</p></article><article class="card"><h3>Gestión de riesgos</h3><p>Registro de riesgos, análisis de probabilidad e impacto, respuestas y monitoreo.</p></article><article class="card"><h3>Control de costos y EVM</h3><p>Líneas base, estimaciones al completar (EAC) e índices de desempeño (CPI, SPI).</p></article><article class="card"><h3>Informes de desempeño</h3><p>Estados claros para patrocinadores, comités y contratistas.</p></article></div>
-    </section>
-
-    <section id="evm">
-        <h2>Gestión del valor ganado (EVM)</h2>
-        <p>El EVM integra alcance, cronograma y costo en una sola medida de desempeño. Compara el valor del trabajo completado con lo planificado y con lo gastado, para dirigir el proyecto con cifras y no con impresiones.</p>
-        <table><thead><tr><th>Métrica</th><th>Sigla</th><th>Fórmula</th><th>Lectura</th></tr></thead><tbody><tr><td>Valor ganado</td><td><strong>EV</strong></td><td class="f">% completado × BAC</td><td>Valor del trabajo realizado</td></tr><tr><td>Valor planificado</td><td><strong>PV</strong></td><td class="f">Presupuesto del trabajo programado a la fecha</td><td>Valor del trabajo previsto</td></tr><tr><td>Costo real</td><td><strong>AC</strong></td><td class="f">Costo incurrido a la fecha</td><td>Dinero gastado</td></tr><tr><td>Variación de costo</td><td><strong>CV</strong></td><td class="f">EV − AC</td><td>≥ 0 favorable</td></tr><tr><td>Variación de cronograma</td><td><strong>SV</strong></td><td class="f">EV − PV</td><td>≥ 0 favorable</td></tr><tr><td>Índice de desempeño de costo</td><td><strong>CPI</strong></td><td class="f">EV ÷ AC</td><td>≥ 1 favorable</td></tr><tr><td>Índice de desempeño de cronograma</td><td><strong>SPI</strong></td><td class="f">EV ÷ PV</td><td>≥ 1 favorable</td></tr><tr><td>Estimación al completar</td><td><strong>EAC</strong></td><td class="f">BAC ÷ CPI</td><td>Pronóstico del costo final</td></tr><tr><td>Variación al completar</td><td><strong>VAC</strong></td><td class="f">BAC − EAC</td><td>Superávit o déficit proyectado</td></tr><tr><td>Índice de desempeño para completar</td><td><strong>TCPI</strong></td><td class="f">(BAC − EV) ÷ (BAC − AC)</td><td>Eficiencia necesaria para cerrar en presupuesto</td></tr></tbody></table>
-    </section>
-
-    <section id="pmi">
-        <h2>Marco PMI</h2>
-        <p>El enfoque sigue los estándares del Project Management Institute (PMI): la Guía PMBOK® organiza el trabajo del proyecto en áreas de conocimiento y procesos, y el modelo OPM3® (Modelo de Madurez en Gestión de Proyectos Organizacionales) mide qué tan consistentemente una organización entrega proyectos, programas y portafolios. Las recomendaciones se ajustan al nivel de madurez en que se encuentra la organización.</p>
-    </section>
-
-    <section id="areas">
-        <h2>Áreas de conocimiento</h2>
-        <div class="cards"><article class="card"><p class="num">04</p><h3>Integración</h3><p>Acta de constitución, control integrado de cambios y lecciones aprendidas.</p></article><article class="card"><p class="num">05</p><h3>Alcance</h3><p>Declaración del alcance, EDT y validación del alcance.</p></article><article class="card"><p class="num">06</p><h3>Cronograma</h3><p>Secuenciación de actividades, ruta crítica y control del cronograma.</p></article><article class="card"><p class="num">07</p><h3>Costos</h3><p>Estimación, línea base del presupuesto y control de costos con EVM.</p></article><article class="card"><p class="num">08</p><h3>Calidad</h3><p>Plan de calidad, aseguramiento y control de calidad.</p></article><article class="card"><p class="num">09</p><h3>Recursos</h3><p>Roles del equipo (RACI), calendarios de recursos y desarrollo del equipo.</p></article><article class="card"><p class="num">10</p><h3>Comunicaciones</h3><p>Plan de comunicaciones, informes de estado y flujo de información.</p></article><article class="card"><p class="num">11</p><h3>Riesgos</h3><p>Identificación, análisis, respuestas y reservas de riesgo.</p></article><article class="card"><p class="num">12</p><h3>Adquisiciones</h3><p>Selección de proveedores, contratos y administración contractual.</p></article><article class="card"><p class="num">13</p><h3>Interesados</h3><p>Estrategia de involucramiento, expectativas e influencia.</p></article></div>
-    </section>
-
-    <section id="gloss">
-        <h2>Glosario</h2>
-        <div class="gloss">
-            <p>El glosario bilingüe completo de términos de gestión de proyectos, por área de conocimiento y por anexo de estándar, está disponible aquí:</p>
-            <a class="btn" href="https://claude.ai/artifact/58oaAyhfp3x6r2PEB4zCd9" target="_blank" rel="noopener">Glosario de gestión de proyectos</a>
-        </div>
-    </section>
+    <p class="svc-lead">PMO, planificación, riesgos, costos, EVM y desempeño de proyectos.</p>
+    <p class="svc-hint">Elige un área para ver el detalle.</p>
+  </section>
+  <section class="svc-grid" aria-label="Gestión de Proyectos"><article class="svc-card"><h2><a class="svc-link" href="/es/servicios/gestion-de-proyectos/pmo/" data-open>PMO</a></h2><p>Gobierno, métodos estándar y seguimiento del portafolio.</p></article><article class="svc-card"><h2><a class="svc-link" href="/es/servicios/gestion-de-proyectos/riesgos/" data-open>Riesgos</a></h2><p>Registro, análisis de probabilidad e impacto y respuestas.</p></article><article class="svc-card"><h2><a class="svc-link" href="/es/servicios/gestion-de-proyectos/cronograma/" data-open>Cronograma</a></h2><p>EDT, ruta crítica, dependencias y nivelación de recursos.</p></article><article class="svc-card"><h2><a class="svc-link" href="/es/servicios/gestion-de-proyectos/costos/" data-open>Costos</a></h2><p>Líneas base, estimaciones y control de presupuesto.</p></article><article class="svc-card"><h2><a class="svc-link" href="/es/servicios/gestion-de-proyectos/evm/" data-open>Valor ganado (EVM)</a></h2><p>EV, PV, AC, CPI y SPI para medir el desempeño real.</p></article><article class="svc-card"><h2><a class="svc-link" href="/es/servicios/gestion-de-proyectos/marco-pmi/" data-open>Marco PMI</a></h2><p>PMBOK, áreas de conocimiento y madurez OPM3.</p></article></section>
+  <section class="svc-gloss"><a href="https://claude.ai/artifact/58oaAyhfp3x6r2PEB4zCd9" target="_blank" rel="noopener">Glosario completo &rarr;</a><p>Términos por área de conocimiento y por anexo de estándar.</p></section>
 </main>
-</div>
-<footer>
-    <p>© 2026 Menezes.PRO · Ingeniería · Gestión de Proyectos · Inteligencia Artificial</p>
-</footer>
+<footer class="svc-foot"><p>© 2026 Menezes.PRO · Engineering · Project Management · Artificial Intelligence</p></footer>
 </body>
 </html>
