@@ -31,6 +31,13 @@
 .pn-map li a { color: var(--text-secondary, #c2c1bc); }
 .pn-map li a:hover { color: var(--accent-light, #e3c88e); }
 .pn-map tbody tr:hover { background: rgba(198,167,106,.05); }
+.pn-map--groups { min-width: 900px; }
+.pn-map--groups thead th, .pn-map--groups td { width: 20%; }
+.pn-map--groups tbody tr:hover { background: none; }
+.pn-depara th { white-space: nowrap; }
+.pn-depara .pn-arrow { color: var(--accent, #c6a76a); width: 28px; text-align: center; }
+.pn-depara td:first-child, .pn-depara td:nth-child(4) { width: 80px; }
+.pn-depara tr.pn-break td { border-top: 1px solid rgba(198,167,106,.35); }
 
 /* Tarjetas (grupos y áreas) */
 .pn-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--surface-border, rgba(255,255,255,.16)); border-left: 1px solid var(--surface-border, rgba(255,255,255,.16)); }

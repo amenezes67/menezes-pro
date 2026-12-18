@@ -14,21 +14,27 @@
           ref: "Ref.", process: "Process", from: "Comes from", to: "Input to", inputOf: "Input of", toolOf: "Tool or technique of",
           outputOf: "Output of", nproc: "processes", search: "Filter…", none: "—", mapLead: "Processes by knowledge area and process group.",
           ittoLead: "Inputs, tools & techniques and outputs used across the processes.", procLead: "All processes in the edition, in PMBOK order.",
-          used: "uses", notFound: "Not found.", ed: "PMBOK® edition" },
+          used: "uses", notFound: "Not found.", ed: "PMBOK® edition", depara: "PMBOK 6 → Guide", from6: "PMBOK® 6", guideRef: "Practice Guide", guideRefShort: "Guide",
+          deparaLead: "The processes and their ITTOs are the same as in PMBOK® 6; only the numbering changes, because the Guide orders processes by process group (sections 4 to 8).",
+          guideMapLead: "Processes by process group, numbered as in the Practice Guide." },
     es: { map: "Mapa de procesos", groups: "Grupos de procesos", areas: "Áreas de conocimiento", procs: "Procesos", ittos: "ITTOs",
           inputs: "Entradas", tools: "Herramientas y técnicas", outputs: "Salidas", group: "Grupo de procesos", area: "Área de conocimiento",
           ref: "Ref.", process: "Proceso", from: "Proviene de", to: "Es entrada de", inputOf: "Entrada de", toolOf: "Herramienta o técnica de",
           outputOf: "Salida de", nproc: "procesos", search: "Filtrar…", none: "—", mapLead: "Procesos por área de conocimiento y grupo de procesos.",
           ittoLead: "Entradas, herramientas y técnicas y salidas que usan los procesos.", procLead: "Todos los procesos de la edición, en el orden del PMBOK.",
-          used: "usos", notFound: "No encontrado.", ed: "Edición PMBOK®" },
+          used: "usos", notFound: "No encontrado.", ed: "Edición PMBOK®", depara: "DE → PARA", from6: "PMBOK® 6", guideRef: "Guía Práctica", guideRefShort: "Guía",
+          deparaLead: "Los procesos y sus ITTOs son los mismos del PMBOK® 6; solo cambia la numeración, porque la Guía ordena los procesos por grupo de procesos (secciones 4 a 8).",
+          guideMapLead: "Procesos por grupo de procesos, con la numeración de la Guía Práctica." },
     pt: { map: "Mapa de processos", groups: "Grupos de processos", areas: "Áreas de conhecimento", procs: "Processos", ittos: "ITTOs",
           inputs: "Entradas", tools: "Ferramentas e técnicas", outputs: "Saídas", group: "Grupo de processos", area: "Área de conhecimento",
           ref: "Ref.", process: "Processo", from: "Vem de", to: "É entrada de", inputOf: "Entrada de", toolOf: "Ferramenta ou técnica de",
           outputOf: "Saída de", nproc: "processos", search: "Filtrar…", none: "—", mapLead: "Processos por área de conhecimento e grupo de processos.",
           ittoLead: "Entradas, ferramentas e técnicas e saídas usadas pelos processos.", procLead: "Todos os processos da edição, na ordem do PMBOK.",
-          used: "usos", notFound: "Não encontrado.", ed: "Edição PMBOK®" }
+          used: "usos", notFound: "Não encontrado.", ed: "Edição PMBOK®", depara: "DE → PARA", from6: "PMBOK® 6", guideRef: "Guia Prático", guideRefShort: "Guia",
+          deparaLead: "Os processos e seus ITTOs são os mesmos do PMBOK® 6; só muda a numeração, porque o Guia ordena os processos por grupo de processos (seções 4 a 8).",
+          guideMapLead: "Processos por grupo de processos, com a numeração do Guia Prático." }
   }[L];
-  var EDS = { pmbok5: "PMBOK® 5", pmbok6: "PMBOK® 6" };
+  var EDS = { pmbok5: "PMBOK® 5", pmbok6: "PMBOK® 6", guia: { en: "Process Groups: Practice Guide", es: "Grupos de Procesos: Guía Práctica", pt: "Grupos de Processos: Guia Prático" }[L] };
   var view = root.querySelector("[data-view]");
   var DATA = null, idx = {};
 
@@ -53,14 +59,16 @@
 
   function bar(ed, tab) {
     var tabs = [["mapa", T.map], ["grupos", T.groups], ["areas", T.areas], ["procesos", T.procs], ["ittos", T.ittos]];
+    if (ed === "guia") tabs.push(["depara", T.depara]);
     var h = '<div class="pn-bar"><nav class="pn-ed" aria-label="' + T.ed + '">';
-    Object.keys(EDS).forEach(function (e) { h += '<a href="#/' + e + "/" + tab + '"' + (e === ed ? ' aria-current="true"' : "") + ">" + EDS[e] + "</a>"; });
+    Object.keys(EDS).forEach(function (e) { h += '<a href="#/' + e + "/" + (tab === "depara" && e !== "guia" ? "mapa" : tab) + '"' + (e === ed ? ' aria-current="true"' : "") + ">" + EDS[e] + "</a>"; });
     h += '</nav><nav class="pn-tabs" aria-label="' + T.ed + '">';
     tabs.forEach(function (t) { h += '<a href="#/' + ed + "/" + t[0] + '"' + (t[0] === tab ? ' aria-current="true"' : "") + ">" + t[1] + "</a>"; });
     return h + "</nav></div>";
   }
 
   function vMap(ed) {
+    if (ed === "guia") return vGuideMap(ed);
     var D = DATA[ed], h = "<h2>" + T.map + " " + EDS[ed] + '</h2><p class="pn-meta">' + T.mapLead + '</p><div class="pn-map-wrap"><table class="pn-map"><thead><tr><th></th>';
     [1, 2, 3, 4, 5].forEach(function (g) { h += "<th>" + link(ed, "grupo", g, esc(nm(D.groups[g]))) + "</th>"; });
     h += "</tr></thead><tbody>";
@@ -71,6 +79,29 @@
         h += "<td>" + (ps.length ? "<ul>" + ps.map(function (p) { return "<li>" + procLink(ed, p) + "</li>"; }).join("") + "</ul>" : "") + "</td>";
       });
       h += "</tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+
+  function vGuideMap(ed) {
+    var D = DATA[ed], h = "<h2>" + T.map + " · " + EDS[ed] + '</h2><p class="pn-meta">' + T.guideMapLead + '</p><div class="pn-map-wrap"><table class="pn-map pn-map--groups"><thead><tr>';
+    [1, 2, 3, 4, 5].forEach(function (g) { h += "<th>" + link(ed, "grupo", g, esc(nm(D.groups[g]))) + "</th>"; });
+    h += "</tr></thead><tbody><tr>";
+    [1, 2, 3, 4, 5].forEach(function (g) {
+      h += "<td><ul>" + D.procs.filter(function (p) { return p.g == g; }).map(function (p) { return "<li>" + procLink(ed, p) + "</li>"; }).join("") + "</ul></td>";
+    });
+    return h + "</tr></tbody></table></div>";
+  }
+
+  function vDePara(ed) {
+    var D = DATA.guia, rows = D.procs.slice().sort(function (a, b) { return numSort({ n: a.n6 }, { n: b.n6 }); });
+    var h = "<h2>" + T.depara + '</h2><p class="pn-meta">' + T.deparaLead + '</p><input class="pn-search" type="search" data-filter placeholder="' + T.search + '" aria-label="' + T.search + '">' +
+      '<div class="pn-table-wrap"><table class="pn-table pn-depara"><thead><tr><th>' + T.from6 + "</th><th>" + T.process + '</th><th aria-hidden="true"></th><th>' + T.guideRefShort + "</th><th>" + T.group + "</th><th>" + T.area + "</th></tr></thead><tbody>";
+    var lastA = null;
+    rows.forEach(function (p) {
+      h += '<tr data-row' + (lastA !== null && lastA !== p.a ? ' class="pn-break"' : "") + '><td>' + link("pmbok6", "proceso", p.id, '<span class="pn-ref">' + p.n6 + "</span>") + "</td><td>" + link(ed, "proceso", p.id, esc(nm(p.name))) +
+           '</td><td class="pn-arrow" aria-hidden="true">→</td><td>' + link(ed, "proceso", p.id, '<span class="pn-ref">' + p.n + "</span>") + "</td><td>" + link(ed, "grupo", p.g, esc(nm(D.groups[p.g]))) + "</td><td>" + esc(nm(D.areas[p.a])) + "</td></tr>";
+      lastA = p.a;
     });
     return h + "</tbody></table></div>";
   }
@@ -128,7 +159,8 @@
   function vProc(ed, id) {
     var D = DATA[ed], X = index(ed), p = X.byId[id]; if (!p) return null;
     var h = '<h2><span class="pn-ref">' + p.n + "</span>" + esc(nm(p.name)) + '</h2><p class="pn-meta">' + EDS[ed] + "</p>" +
-      '<ul class="pn-tags"><li><b>' + T.group + "</b>" + link(ed, "grupo", p.g, esc(nm(D.groups[p.g]))) + "</li><li><b>" + T.area + "</b>" + link(ed, "area", p.a, esc(nm(D.areas[p.a]))) + "</li></ul>" +
+      '<ul class="pn-tags"><li><b>' + T.group + "</b>" + link(ed, "grupo", p.g, esc(nm(D.groups[p.g]))) + "</li><li><b>" + T.area + "</b>" + link(ed, "area", p.a, esc(nm(D.areas[p.a]))) + "</li>" +
+      (p.n6 ? "<li><b>" + T.from6 + "</b>" + link("pmbok6", "proceso", p.id, p.n6 + " → " + T.guideRefShort + " " + p.n) + "</li>" : "") + "</ul>" +
       '<div class="pn-cols pn-ito">';
     [["i", T.inputs], ["t", T.tools], ["o", T.outputs]].forEach(function (col) {
       var items = p[col[0]].map(function (iid) {
@@ -165,7 +197,7 @@
     return h;
   }
 
-  var TAB_OF = { mapa: "mapa", grupos: "grupos", grupo: "grupos", areas: "areas", area: "areas", procesos: "procesos", proceso: "procesos", ittos: "ittos", itto: "ittos" };
+  var TAB_OF = { mapa: "mapa", grupos: "grupos", grupo: "grupos", areas: "areas", area: "areas", procesos: "procesos", proceso: "procesos", ittos: "ittos", itto: "ittos", depara: "depara" };
   function render() {
     var parts = location.hash.replace(/^#\/?/, "").split("/");
     var ed = EDS[parts[0]] ? parts[0] : "pmbok6", kind = TAB_OF[parts[1]] ? parts[1] : "mapa", id = parts[2];
@@ -179,6 +211,7 @@
       case "area": body = vArea(ed, id); break;
       case "proceso": body = vProc(ed, +id); break;
       case "itto": body = vItto(ed, id); break;
+      case "depara": body = ed === "guia" ? vDePara(ed) : null; break;
       default: body = vMap(ed);
     }
     view.innerHTML = bar(ed, TAB_OF[kind]) + (body || '<p class="pn-meta">' + T.notFound + "</p>");
