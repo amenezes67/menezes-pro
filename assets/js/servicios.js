@@ -50,4 +50,14 @@
       c.hidden = !(cat === "all" || c.getAttribute("data-cat") === cat);
     });
   });
+
+  // Carrusel de la portada: desplazar una tarjeta a la vez
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-carousel-prev],[data-carousel-next]");
+    if (!b) return;
+    var track = document.querySelector("[data-carousel]");
+    if (!track) return;
+    var step = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 1 : 300;
+    track.scrollBy({ left: b.hasAttribute("data-carousel-next") ? step : -step, behavior: reduce ? "auto" : "smooth" });
+  });
 })();

@@ -137,3 +137,20 @@
 .svc-area .svc-table-wrap table { min-width: 0; }
 .svc-kn[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .svc-area .svc-panel-wrap, .svc-area .svc-plus::before, .svc-area .svc-plus::after { transition: none; } }
+
+/* Portada: estructura en vivo + secciones tipo consultora */
+.home-hero { min-height: auto; }
+.home-section { max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
+.home-section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 10px; font-weight: 700; letter-spacing: -.01em; }
+.home-section .lead { max-width: 62ch; }
+.home-head { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 28px; justify-content: space-between; margin-bottom: 26px; }
+.home-head h2 { margin: 0; }
+.home-head .lead { margin: 0; flex: 1 1 320px; }
+.home-arrows { display: flex; gap: 8px; }
+.home-arrows .svc-filter { min-width: 46px; }
+.home-carousel { display: flex; gap: 1px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-top: 1px solid var(--surface-border, rgba(255,255,255,.16)); border-left: 1px solid var(--surface-border, rgba(255,255,255,.16)); scrollbar-width: none; }
+.home-carousel::-webkit-scrollbar { display: none; }
+.home-carousel:focus-visible { outline: 2px solid var(--accent, #c6a76a); outline-offset: 2px; }
+.home-carousel > .home-kn { flex: 0 0 min(340px, 82vw); scroll-snap-align: start; min-height: 220px; }
+.home-section .svc-cta { margin-top: 18px; }
+.home .svc-nav { display: flex; }
