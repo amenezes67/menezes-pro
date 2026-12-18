@@ -15,7 +15,7 @@
   document.addEventListener("click", function (e) {
     var head = e.target.closest && e.target.closest(".svc-head");
     if (!head) return;
-    var card = head.closest(".svc-card");
+    var card = head.closest(".svc-area");
     var open = card.classList.toggle("is-open");
     head.setAttribute("aria-expanded", open ? "true" : "false");
     if (open && !reduce) {
