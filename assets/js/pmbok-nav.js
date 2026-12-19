@@ -40,6 +40,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function nm(o) { return o[L] || o.en; }
+  function desc(it) { var x = DATA.desc && DATA.desc[it.en]; return x ? (x[L] || x.en) : ""; }
   function link(ed, kind, id, text) { return '<a href="#/' + ed + "/" + kind + "/" + id + '">' + text + "</a>"; }
   function procLink(ed, p) { return '<span class="pn-ref">' + p.n + "</span>" + link(ed, "proceso", p.id, esc(nm(p.name))); }
   function numSort(a, b) { var x = a.n.split("."), y = b.n.split("."); return (x[0] - y[0]) || (x[1] - y[1]); }
@@ -167,7 +168,7 @@
         var u = X.use[iid], extra = "";
         if (col[0] === "i") extra = flowList(ed, T.from, u.o, p.id);
         if (col[0] === "o") extra = flowList(ed, T.to, u.i, p.id);
-        return { n: nm(D.ittos[iid]), h: "<li>" + link(ed, "itto", iid, esc(nm(D.ittos[iid]))) + extra + "</li>" };
+        return { n: nm(D.ittos[iid]), h: '<li><a href="#/' + ed + "/itto/" + iid + '" title="' + esc(desc(D.ittos[iid])) + '">' + esc(nm(D.ittos[iid])) + "</a>" + extra + "</li>" };
       }).sort(function (a, b) { return a.n.localeCompare(b.n, L); });
       h += '<div class="pn-col"><h3>' + col[1] + "</h3><ul>" + items.map(function (x) { return x.h; }).join("") + "</ul></div>";
     });
@@ -184,7 +185,8 @@
 
   function vItto(ed, id) {
     var D = DATA[ed], X = index(ed); if (!D.ittos[id]) return null;
-    var u = X.use[id] || { i: [], t: [], o: [] }, h = "<h2>" + esc(nm(D.ittos[id])) + '</h2><p class="pn-meta">ITTO · ' + EDS[ed] + "</p>";
+    var u = X.use[id] || { i: [], t: [], o: [] }, ds = desc(D.ittos[id]), h = "<h2>" + esc(nm(D.ittos[id])) + '</h2><p class="pn-meta">ITTO · ' + EDS[ed] + "</p>" +
+      (ds ? '<p class="pn-desc">' + esc(ds) + "</p>" : "");
     [["o", T.outputOf], ["i", T.inputOf], ["t", T.toolOf]].forEach(function (s) {
       if (!u[s[0]].length) return;
       h += '<section class="pn-section"><h3>' + s[1] + " (" + u[s[0]].length + ')</h3><div class="pn-table-wrap"><table class="pn-table"><thead><tr><th>' + T.ref + "</th><th>" + T.process + "</th><th>" + T.area + "</th><th>" + T.group + "</th></tr></thead><tbody>";

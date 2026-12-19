@@ -15,6 +15,7 @@
 .pn-view a { color: var(--text-primary, #f4f3ef); text-decoration: none; }
 .pn-view a:hover { color: var(--accent-light, #e3c88e); }
 .pn-meta { color: var(--text-muted, #858580); margin: 0 0 26px; }
+.pn-desc { color: var(--text-secondary, #c2c1bc); font-size: 1.05rem; line-height: 1.6; max-width: 75ch; margin: -10px 0 32px; padding: 0 0 0 16px; border-left: 2px solid var(--accent, #c6a76a); }
 .pn-ref { color: var(--accent, #c6a76a); font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 6px; white-space: nowrap; }
 
 /* Mapa de procesos */
