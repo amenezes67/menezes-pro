@@ -207,3 +207,6 @@ body.svc .svc-stage { width: 100%; }
   .area-card.has-media:hover > .area-media { transform: none; }
   .area-card.has-media > .area-media { transition: opacity .01s; }
 }
+
+/* Tarjetas de Conocimiento con foto: velo más oscuro para que el texto se lea bien */
+.svc-kn.has-media > .area-media { background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.78) 55%, rgba(0,0,0,.92) 100%), var(--img) center / cover no-repeat, #050505; }
