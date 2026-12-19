@@ -34,7 +34,7 @@
           deparaLead: "Os processos e seus ITTOs são os mesmos do PMBOK® 6; só muda a numeração, porque o Guia ordena os processos por grupo de processos (seções 4 a 8).",
           guideMapLead: "Processos por grupo de processos, com a numeração do Guia Prático." }
   }[L];
-  var EDS = { pmbok5: "PMBOK® 5", pmbok6: "PMBOK® 6", guia: { en: "Process Groups: Practice Guide", es: "Grupos de Procesos: Guía Práctica", pt: "Grupos de Processos: Guia Prático" }[L] };
+  var EDS = { pmbok5: "PMBOK® 5", pmbok6: "PMBOK® 6", pmbok7: "PMBOK® 7", guia: { en: "Process Groups: Practice Guide", es: "Grupos de Procesos: Guía Práctica", pt: "Grupos de Processos: Guia Prático" }[L] };
   var view = root.querySelector("[data-view]");
   var DATA = null, idx = {};
 
@@ -59,10 +59,11 @@
   }
 
   function bar(ed, tab) {
-    var tabs = [["mapa", T.map], ["grupos", T.groups], ["areas", T.areas], ["procesos", T.procs], ["ittos", T.ittos]];
+    var tabs = ed === "pmbok7" && window.PMBOK7 ? window.PMBOK7.tabs : [["mapa", T.map], ["grupos", T.groups], ["areas", T.areas], ["procesos", T.procs], ["ittos", T.ittos]];
     if (ed === "guia") tabs.push(["depara", T.depara]);
+    var p7tab = ed === "pmbok7" || ["mapa", "grupos", "areas", "procesos", "ittos"].indexOf(tab) < 0;
     var h = '<div class="pn-bar"><nav class="pn-ed" aria-label="' + T.ed + '">';
-    Object.keys(EDS).forEach(function (e) { h += '<a href="#/' + e + "/" + (tab === "depara" && e !== "guia" ? "mapa" : tab) + '"' + (e === ed ? ' aria-current="true"' : "") + ">" + EDS[e] + "</a>"; });
+    Object.keys(EDS).forEach(function (e) { h += '<a href="#/' + e + "/" + ((tab === "depara" && e !== "guia") || (e === "pmbok7") !== (ed === "pmbok7") || (p7tab && e !== ed) ? "mapa" : tab) + '"' + (e === ed ? ' aria-current="true"' : "") + ">" + EDS[e] + "</a>"; });
     h += '</nav><nav class="pn-tabs" aria-label="' + T.ed + '">';
     tabs.forEach(function (t) { h += '<a href="#/' + ed + "/" + t[0] + '"' + (t[0] === tab ? ' aria-current="true"' : "") + ">" + t[1] + "</a>"; });
     return h + "</nav></div>";
@@ -203,6 +204,7 @@
   function render() {
     var parts = location.hash.replace(/^#\/?/, "").split("/");
     var ed = EDS[parts[0]] ? parts[0] : "pmbok6", kind = TAB_OF[parts[1]] ? parts[1] : "mapa", id = parts[2];
+    if (ed === "pmbok7") return render7(parts);
     var body;
     switch (kind) {
       case "grupos": body = vGroups(ed); break;
@@ -218,6 +220,17 @@
     }
     view.innerHTML = bar(ed, TAB_OF[kind]) + (body || '<p class="pn-meta">' + T.notFound + "</p>");
     if (parts.length > 2 || parts[1]) { var top = root.getBoundingClientRect().top + window.scrollY - 12; if (window.scrollY > top) window.scrollTo(0, top); }
+  }
+
+  function scrollTop(parts) { if (parts.length > 2 || parts[1]) { var top = root.getBoundingClientRect().top + window.scrollY - 12; if (window.scrollY > top) window.scrollTo(0, top); } }
+  function render7(parts) {
+    var P7 = window.PMBOK7, k = parts[1] || "mapa";
+    if (!P7) { view.innerHTML = bar("pmbok7", "mapa") + '<p class="pn-meta">' + T.notFound + "</p>"; return; }
+    P7.ready(root.getAttribute("data-pmbok7") || "/assets/data/pmbok7-nav.json").then(function () {
+      view.innerHTML = bar("pmbok7", P7.tabOf(k)) + (P7.view(k, parts[2]) || '<p class="pn-meta">' + T.notFound + "</p>");
+      P7.after(view);
+      if (!P7.keepScroll(k)) scrollTop(parts);
+    }).catch(function () { view.innerHTML = bar("pmbok7", "mapa") + '<p class="pn-meta">' + T.notFound + "</p>"; });
   }
 
   view.addEventListener("input", function (e) {
