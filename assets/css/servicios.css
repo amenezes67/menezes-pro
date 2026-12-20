@@ -210,3 +210,13 @@ body.svc .svc-stage { width: 100%; }
 
 /* Tarjetas de Conocimiento con foto: velo más oscuro para que el texto se lea bien */
 .svc-kn.has-media > .area-media { background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.78) 55%, rgba(0,0,0,.92) 100%), var(--img) center / cover no-repeat, #050505; }
+
+/* Portada: flecha ilustrativa a la derecha del título */
+.hero-headline { display: flex; align-items: center; gap: clamp(16px, 3vw, 48px); }
+.hero-headline .hero-title { flex: 1 1 auto; min-width: 0; font-size: clamp(2.8rem, 6.2vw, 7.2rem); }
+.hero-arrow { flex: 0 1 clamp(180px, 30vw, 440px); }
+.hero-arrow img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .hero-headline { flex-direction: column; align-items: flex-start; }
+  .hero-arrow { flex-basis: auto; width: min(260px, 70vw); align-self: center; }
+}
