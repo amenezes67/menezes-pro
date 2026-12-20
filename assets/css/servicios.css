@@ -220,3 +220,27 @@ body.svc .svc-stage { width: 100%; }
   .hero-headline { flex-direction: column; align-items: flex-start; }
   .hero-arrow { flex-basis: auto; width: min(260px, 70vw); align-self: center; }
 }
+
+/* Cronograma: evaluación DCMA de 14 puntos (tarjeta 03 y página) */
+.dcma { max-width: 900px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 56px) 80px; box-sizing: content-box; }
+.dcma-h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 56px 0 14px; font-weight: 700; letter-spacing: -.01em; color: var(--text-primary, #f4f3ef); }
+.dcma-body p { color: var(--text-secondary, #c2c1bc); font-size: 1.03rem; line-height: 1.65; margin: 0 0 14px; max-width: 72ch; }
+.dcma-body strong { color: var(--text-primary, #f4f3ef); }
+.dcma-crit { padding: 22px 0 8px; border-top: 1px solid var(--surface-border, rgba(255,255,255,.16)); }
+.dcma-crit h3 { font-size: 1.15rem; margin: 0 0 12px; font-weight: 600; color: var(--accent-light, #e3c88e); display: flex; gap: 14px; align-items: baseline; }
+.dcma-n { color: var(--accent, #c6a76a); font-size: .85rem; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.dcma-formula { font-family: ui-monospace, Consolas, monospace; font-size: .98rem !important; border-left: 2px solid var(--accent, #c6a76a); padding: 8px 14px; background: rgba(198,167,106,.06); }
+.dcma-table td:nth-child(1), .dcma-mini td:nth-child(1) { color: var(--accent, #c6a76a); font-variant-numeric: tabular-nums; width: 3ch; }
+.dcma-table td:nth-child(3) { font-family: inherit; color: var(--text-secondary, #c2c1bc); }
+.dcma-table td:nth-child(4) { color: var(--text-primary, #f4f3ef); white-space: nowrap; }
+.dcma-mini td:nth-child(3) { font-family: inherit; white-space: nowrap; }
+.dcma-fig { margin: 26px 0 8px; }
+.dcma-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--accent, #c6a76a); border-radius: 6px; }
+.dcma-fig figcaption { color: var(--text-muted, #858580); font-size: .88rem; margin-top: 10px; }
+.dcma-p6note { color: var(--text-secondary, #c2c1bc); margin: 18px 0 0; }
+.dcma-p6note strong { color: var(--accent-light, #e3c88e); }
+.dcma-refs { padding-left: 18px; color: var(--text-secondary, #c2c1bc); }
+.dcma-refs li { margin: 0 0 8px; }
+.dcma-refs a { color: var(--accent-light, #e3c88e); text-decoration: none; }
+.dcma-refs a:hover { text-decoration: underline; }
+@media (max-width: 720px) { .dcma-table td:nth-child(4) { white-space: normal; } }
