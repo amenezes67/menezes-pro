@@ -225,6 +225,8 @@ body.svc .svc-stage { width: 100%; }
 .dcma { max-width: 900px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 56px) 80px; box-sizing: content-box; }
 .dcma-h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 56px 0 14px; font-weight: 700; letter-spacing: -.01em; color: var(--text-primary, #f4f3ef); }
 .dcma-body p { color: var(--text-secondary, #c2c1bc); font-size: 1.03rem; line-height: 1.65; margin: 0 0 14px; max-width: 72ch; }
+.dcma-body a { color: var(--accent-light, #e3c88e); text-decoration: none; border-bottom: 1px solid rgba(198,167,106,.5); }
+.dcma-body a:hover, .dcma-body a:focus-visible { color: var(--text-primary, #f4f3ef); border-bottom-color: var(--accent, #c6a76a); outline: none; }
 .dcma-body strong { color: var(--text-primary, #f4f3ef); }
 .dcma-crit { padding: 22px 0 8px; border-top: 1px solid var(--surface-border, rgba(255,255,255,.16)); }
 .dcma-crit h3 { font-size: 1.15rem; margin: 0 0 12px; font-weight: 600; color: var(--accent-light, #e3c88e); display: flex; gap: 14px; align-items: baseline; }
