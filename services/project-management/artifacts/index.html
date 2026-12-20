@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project management templates | Menezes.PRO</title>
+<meta name="description" content="34 free project management templates (Word and Excel, in Spanish), adapted by menezes.PRO from PM² and organized by phase and PMI process.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://menezes.pro/services/project-management/artifacts/">
+<link rel="alternate" hreflang="en" href="https://menezes.pro/services/project-management/artifacts/"><link rel="alternate" hreflang="es" href="https://menezes.pro/es/servicios/gestion-de-proyectos/artifacts/"><link rel="alternate" hreflang="pt" href="https://menezes.pro/pt/servicos/gestao-de-projetos/artefatos/">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/servicios.css">
+<script src="/assets/js/servicios.js" defer></script>
+<link rel="stylesheet" href="/assets/css/visita.css">
+<script src="/assets/js/visita.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#000000">
+<style>
+.tpl { max-width: 1040px; }
+.tpl-langnote { color: var(--accent-light, #e3c88e); font-size: .92rem; margin: 10px 0 0; }
+.tpl-filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 28px 0 8px; padding: 16px 0; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); }
+.tpl-label { color: var(--text-muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.tpl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tpl-chip { background: transparent; color: var(--text-secondary); border: 1px solid var(--surface-border); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .88rem; cursor: pointer; }
+.tpl-chip:hover, .tpl-chip:focus-visible { border-color: var(--accent); color: var(--text-primary); outline: none; }
+.tpl-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
+.tpl-select { background: #101010; color: var(--text-primary); border: 1px solid var(--surface-border); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: .9rem; max-width: 100%; min-width: 280px; }
+.tpl-count { color: var(--text-muted); font-size: .85rem; margin: 10px 0 0; }
+.tpl-phase { margin: 38px 0 0; }
+.tpl-phase h2 { font-size: 1.25rem; margin: 0 0 14px; display: flex; gap: 12px; align-items: baseline; }
+.tpl-phase h2 .tpl-ph { color: var(--accent); font-size: .8rem; letter-spacing: .12em; border: 1px solid var(--accent); border-radius: 4px; padding: 2px 7px; }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.tpl-card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+.tpl-card:hover { border-color: rgba(198,167,106,.6); }
+.tpl-head { display: flex; gap: 12px; align-items: flex-start; }
+.tpl-code { font-family: ui-monospace, Consolas, monospace; color: var(--accent); font-size: .95rem; font-weight: 700; min-width: 2.2em; }
+.tpl-name { color: var(--text-primary); font-weight: 700; line-height: 1.25; margin: 0; font-size: 1.02rem; }
+.tpl-fmt { margin-left: auto; font-size: .7rem; letter-spacing: .08em; color: var(--text-muted); border: 1px solid var(--surface-border); border-radius: 4px; padding: 2px 6px; }
+.tpl-desc { color: var(--text-secondary); font-size: .9rem; line-height: 1.45; margin: 0; }
+.tpl-procs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.tpl-procs li { font-size: .76rem; color: var(--text-secondary); border: 1px solid var(--surface-border); border-radius: 4px; padding: 3px 7px; }
+.tpl-procs li.main { color: #000; background: var(--accent-light); border-color: var(--accent-light); font-weight: 600; }
+.tpl-procs a { color: inherit; text-decoration: none; }
+.tpl-procs li:hover { border-color: var(--accent); }
+.tpl-dl { margin-top: auto; padding-top: 6px; display: flex; gap: 12px; align-items: center; }
+.tpl-btn { font-size: .82rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 6px 12px; text-decoration: none; }
+.tpl-btn:hover, .tpl-btn:focus-visible { background: var(--accent); color: #000; outline: none; }
+.tpl-size { color: var(--text-muted); font-size: .76rem; }
+.tpl-other { margin: 48px 0 0; padding: 16px 18px; border: 1px solid var(--accent); border-radius: 10px; color: var(--text-secondary); font-size: .92rem; line-height: 1.5; max-width: 80ch; }
+.tpl-other p { margin: 0; }
+.tpl-other strong { color: var(--text-primary); }
+.tpl-other a, .tpl-note a { color: var(--accent-light, #e3c88e); }
+.tpl-note { margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--accent); color: var(--text-muted); font-size: .82rem; line-height: 1.5; max-width: 80ch; }
+.tpl-note strong { color: var(--text-secondary); }
+@media (max-width: 560px) { .tpl-select { min-width: 0; width: 100%; } .tpl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="svc">
+<header class="svc-top"><a class="svc-brand" href="/"><img src="/assets/img/ui/logo-horizontal-dark.jpg" alt="Menezes.PRO"></a><nav class="svc-nav" aria-label="Principal"><a href="/#services">Services</a><a href="/knowledge/">Knowledge</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav><div class="svc-tools"><nav class="svc-lang" aria-label="Language"><a href="/services/project-management/artifacts/" hreflang="en" aria-current="true">EN</a><a href="/es/servicios/gestion-de-proyectos/artifacts/" hreflang="es">ES</a><a href="/pt/servicos/gestao-de-projetos/artefatos/" hreflang="pt">PT</a></nav></div></header><nav class="svc-trail" aria-label="Breadcrumb"><a href="/#services">Services</a><span aria-hidden="true">/</span><a href="/services/project-management/">Project Management</a><span aria-hidden="true">/</span><span aria-current="page">Templates</span></nav>
+
+<main class="svc-stage" data-stage>
+  <article class="svc-detail tpl">
+    <p class="svc-kicker">Project Management · Templates</p>
+    <h1>Project management templates</h1>
+    <p class="svc-lead">34 free templates in Word and Excel, adapted by menezes.PRO from the PM² methodology. Browse them by phase or by the PMI process you need to run.</p>
+    <p class="tpl-langnote">The template files are in Spanish. For other languages, see the official PM² site linked below.</p>
+    <div class="tpl-filters">
+      <span class="tpl-label">Phase</span>
+      <div class="tpl-chips" id="phases"></div>
+      <label class="tpl-label" for="proc">PMI process</label>
+      <select class="tpl-select" id="proc"><option value="">All processes</option></select>
+    </div>
+    <p class="tpl-count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+
+    <div class="tpl-other"><p><strong>Other languages.</strong> These templates are in Spanish. The <a href="https://pm2.europa.eu/pm2-resources_en?prefLang=es#pm%C2%B2-artefacts-templates" target="_blank" rel="noopener">official PM² site</a> of the European Commission offers the original templates and artifacts in several languages.</p></div>
+    <div class="tpl-note"><p><strong>Origin and use.</strong> Templates adapted by menezes.PRO from the PM² Methodology templates (v3.0.1), © European Union, reused under Decision 2011/833/EU with acknowledgement of the source. The adaptation does not imply endorsement by the European Union. Fields are left blank: they are good-practice suggestions, not a standard.</p><p><strong>Processes.</strong> Numbering from the PMI Process Groups Practice Guide, as in the <a href="/services/project-management/processes-and-principles/">PMBOK navigator</a>. The highlighted process is the main one; the mapping is a menezes.PRO proposal.</p></div>
+    <p class="svc-gloss-inline"><a href="/services/project-management/">← Back to Project Management</a></p>
+  </article>
+</main>
+<footer class="svc-foot"><p>© 2026 Menezes.PRO · Engineering · Project Management · Training · Digital Intelligence</p></footer>
+<script>
+const C={"ph": {"I": "Initiating", "P": "Planning", "E": "Executing", "MC": "Monitoring and Controlling", "C": "Closing"}, "pr": {"4.1": "Develop Project Charter", "4.2": "Identify Stakeholders", "5.1": "Develop Project Management Plan", "5.2": "Plan Scope Management", "5.3": "Collect Requirements", "5.4": "Define Scope", "5.5": "Create WBS", "5.7": "Define Activities", "5.8": "Sequence Activities", "5.9": "Estimate Activity Durations", "5.10": "Develop Schedule", "5.12": "Estimate Costs", "5.13": "Determine Budget", "5.14": "Plan Quality Management", "5.15": "Plan Resource Management", "5.16": "Estimate Activity Resources", "5.17": "Plan Communications Management", "5.18": "Plan Risk Management", "5.19": "Identify Risks", "5.20": "Perform Qualitative Risk Analysis", "5.22": "Plan Risk Responses", "5.23": "Plan Procurement Management", "5.24": "Plan Stakeholder Engagement", "6.1": "Direct and Manage Project Work", "6.2": "Manage Project Knowledge", "6.3": "Manage Quality", "6.7": "Manage Communications", "6.8": "Implement Risk Responses", "6.9": "Conduct Procurements", "6.10": "Manage Stakeholder Engagement", "7.1": "Monitor and Control Project Work", "7.2": "Perform Integrated Change Control", "7.3": "Validate Scope", "7.4": "Control Scope", "7.5": "Control Schedule", "7.6": "Control Costs", "7.7": "Control Quality", "7.9": "Monitor Communications", "7.10": "Monitor Risks", "7.11": "Control Procurements", "7.12": "Monitor Stakeholder Engagement", "8.1": "Close Project or Phase"}, "pid": {"4.1": 90, "4.2": 135, "5.1": 91, "5.2": 97, "5.3": 98, "5.4": 99, "5.5": 100, "5.7": 104, "5.8": 105, "5.9": 106, "5.10": 107, "5.12": 110, "5.13": 111, "5.14": 113, "5.15": 116, "5.16": 117, "5.17": 122, "5.18": 125, "5.19": 126, "5.20": 127, "5.22": 129, "5.23": 132, "5.24": 136, "6.1": 92, "6.2": 93, "6.3": 114, "6.7": 123, "6.8": 130, "6.9": 133, "6.10": 137, "7.1": 94, "7.2": 95, "7.3": 101, "7.4": 102, "7.5": 108, "7.6": 112, "7.7": 115, "7.9": 124, "7.10": 131, "7.11": 134, "7.12": 138, "8.1": 96}, "nav": "/services/project-management/processes-and-principles/", "all": "All", "allproc": "All processes", "of": "of", "tpls": "templates", "dl": "Download"};
+const T=[["01", "I", "DOCX", "Project Initiation Request", "First record of the idea: need, outcomes, impact, assumptions, constraints and risks, to decide whether the project is studied further.", ["4.1", "4.2"], "/assets/downloads/plantillas/ES_OPM2-01_Solicitud_de_Inicio_de_Proyecto_menezesPRO.docx", "110 KB"], ["02", "I", "DOCX", "Business Case", "Justifies the investment: alternatives, costs and benefits, risks and strategic alignment.", ["4.1", "4.2"], "/assets/downloads/plantillas/ES_OPM2-02_Caso_de_Negocio_menezesPRO.docx", "138 KB"], ["03", "I", "DOCX", "Project Charter", "Authorizes the project: objectives, high-level scope, milestones, budget, governance and key roles.", ["4.1", "4.2"], "/assets/downloads/plantillas/ES_OPM2-03_Acta_de_Constitucion_del_Proyecto_menezesPRO.docx", "135 KB"], ["04", "P", "DOCX", "Project Handbook", "How the project will be managed: approach, governance, roles, standards and the management plans that apply.", ["5.1", "5.15", "6.2"], "/assets/downloads/plantillas/ES_OPM2-04_Manual_del_Proyecto_menezesPRO.docx", "170 KB"], ["05", "P", "XLSX", "Stakeholder Matrix", "Stakeholder inventory with interest, influence, role and engagement strategy.", ["4.2", "5.24", "5.15"], "/assets/downloads/plantillas/ES_OPM2-05_Matriz_de_Partes_Interesadas_menezesPRO.xlsx", "101 KB"], ["06", "P", "DOCX", "Project Work Plan", "Breakdown into deliverables and activities, with schedule, effort, resources and costs.", ["5.5", "5.4", "5.7", "5.8", "5.9", "5.10", "5.16", "5.12", "5.13"], "/assets/downloads/plantillas/ES_OPM2-06_Plan_de_Trabajo_del_Proyecto_menezesPRO.docx", "190 KB"], ["07", "P", "DOCX", "Outsourcing Plan", "What is contracted out, by which method, deadlines, quality and supplier follow-up.", ["5.23", "6.9", "7.11"], "/assets/downloads/plantillas/ES_OPM2-07_Plan_de_Externalizacion_menezesPRO.docx", "116 KB"], ["08", "P", "DOCX", "Deliverables Acceptance Plan", "Criteria, procedure and owners for accepting each deliverable.", ["7.3", "5.14", "7.7"], "/assets/downloads/plantillas/ES_OPM2-08_Plan_de_Aceptacion_de_Entregables_menezesPRO.docx", "132 KB"], ["09", "P", "DOCX", "Transition Plan", "Handover of the result to operations: transfer, environment, support and dates.", ["8.1", "5.1", "6.1"], "/assets/downloads/plantillas/ES_OPM2-09_Plan_de_Transicion_menezesPRO.docx", "118 KB"], ["10", "P", "DOCX", "Business Implementation Plan", "Prepares the organization to adopt the results: processes, training, communication and benefits.", ["6.10", "5.24", "6.1", "8.1"], "/assets/downloads/plantillas/ES_OPM2-10_Plan_de_Implementacion_en_el_Negocio_menezesPRO.docx", "117 KB"], ["11", "P", "DOCX", "Requirements Management Plan", "How requirements are collected, documented, prioritized, traced and approved.", ["5.3", "5.2", "5.4", "7.4"], "/assets/downloads/plantillas/ES_OPM2-11_Plan_de_Gestion_de_Requisitos_menezesPRO.docx", "227 KB"], ["12", "P", "DOCX", "Change Management Plan", "How changes are requested, assessed, approved and logged, and who decides.", ["7.2", "5.1"], "/assets/downloads/plantillas/ES_OPM2-12_Plan_de_Gestion_de_Cambios_menezesPRO.docx", "220 KB"], ["13", "P", "DOCX", "Risk Management Plan", "Risk methodology: roles, scales, thresholds, review frequency and responses.", ["5.18", "5.19", "5.20", "5.22", "6.8", "7.10"], "/assets/downloads/plantillas/ES_OPM2-13_Plan_de_Gestion_de_Riesgos_menezesPRO.docx", "144 KB"], ["14", "P", "DOCX", "Issue Management Plan", "How issues are logged, prioritized, escalated and resolved.", ["6.1", "7.1"], "/assets/downloads/plantillas/ES_OPM2-14_Plan_de_Gestion_de_Incidencias_menezesPRO.docx", "197 KB"], ["15", "P", "DOCX", "Quality Management Plan", "Quality standards, assurance and control activities, and owners.", ["5.14", "6.3", "7.7"], "/assets/downloads/plantillas/ES_OPM2-15_Plan_de_Gestion_de_Calidad_menezesPRO.docx", "221 KB"], ["16", "P", "DOCX", "Communications Management Plan", "What each stakeholder receives, when, through which channel and who prepares it.", ["5.17", "6.7", "7.9"], "/assets/downloads/plantillas/ES_OPM2-16_Plan_de_Gestion_de_la_Comunicacion_menezesPRO.docx", "170 KB"], ["17", "E", "DOCX", "Meeting Agenda", "Purpose, participants, topics, timing and pre-reading for a meeting.", ["6.7", "6.10"], "/assets/downloads/plantillas/ES_OPM2-17_Agenda_de_Reunion_menezesPRO.docx", "106 KB"], ["18", "E", "DOCX", "Meeting Minutes", "What was discussed: decisions, agreements and actions with owner and date.", ["6.7", "6.2", "7.1"], "/assets/downloads/plantillas/ES_OPM2-18_Acta_de_Reunion_menezesPRO.docx", "101 KB"], ["19", "E", "DOCX", "Project Status Report", "Periodic status: milestones, indicators, changes, risks and pending decisions.", ["7.1", "6.7", "7.9"], "/assets/downloads/plantillas/ES_OPM2-19_Informe_de_Situacion_del_Proyecto_menezesPRO.docx", "109 KB"], ["20", "E", "DOCX", "Status Report for the Steering Committee (GVG)", "Status report for the governance committee: progress, indicators, milestones and changes.", ["7.1", "6.7", "7.2"], "/assets/downloads/plantillas/ES_OPM2-20_Informe_de_Situacion_del_Proyecto_GVG_menezesPRO.docx", "130 KB"], ["21", "E", "DOCX", "Change Request Form", "Proposed change with its justification and impact on scope, schedule, cost and risk.", ["7.2", "6.1"], "/assets/downloads/plantillas/ES_OPM2-21_Formulario_de_Solicitud_de_Cambio_menezesPRO.docx", "109 KB"], ["22", "E", "DOCX", "Project Progress Report", "Actual progress against plan in scope, schedule and cost, with variances and actions.", ["7.1", "7.4", "7.5", "7.6"], "/assets/downloads/plantillas/ES_OPM2-22_Informe_de_Progreso_del_Proyecto_menezesPRO.docx", "148 KB"], ["23", "MC", "XLSX", "Risk Log", "Risks with probability, impact, priority, response, owner and status.", ["7.10", "5.19", "5.20", "5.22", "6.8"], "/assets/downloads/plantillas/ES_OPM2-23_Registro_de_Riesgos_menezesPRO.xlsx", "114 KB"], ["24", "MC", "XLSX", "Issue Log", "Open issues with priority, owner, action and resolution date.", ["6.1", "7.1"], "/assets/downloads/plantillas/ES_OPM2-24_Registro_de_Incidencias_menezesPRO.xlsx", "109 KB"], ["25", "MC", "XLSX", "Decision Log", "What was decided, by whom, when and why.", ["6.2", "7.2", "6.1"], "/assets/downloads/plantillas/ES_OPM2-25_Registro_de_Decisiones_menezesPRO.xlsx", "108 KB"], ["26", "MC", "XLSX", "Change Log", "Tracking of change requests, their decision and implementation.", ["7.2"], "/assets/downloads/plantillas/ES_OPM2-26_Registro_de_Cambios_menezesPRO.xlsx", "115 KB"], ["27", "MC", "XLSX", "Phase Exit Checklist", "Checks, phase by phase, that the conditions to move to the next phase are met.", ["7.1", "8.1"], "/assets/downloads/plantillas/ES_OPM2-27_Lista_de_Control_de_Salida_de_Fase_menezesPRO.xlsx", "139 KB"], ["28", "MC", "XLSX", "Quality Review Checklist", "Review of project management by area: scope, time, cost, risks and more.", ["6.3", "7.7"], "/assets/downloads/plantillas/ES_OPM2-28_Lista_de_Control_de_Calidad_menezesPRO.xlsx", "260 KB"], ["29", "MC", "XLSX", "Deliverables Acceptance Checklist", "Checks that each deliverable meets its criteria before it is accepted.", ["7.3", "7.7"], "/assets/downloads/plantillas/ES_OPM2-29_Lista_de_Control_de_Aceptacion_de_Entregables_menezesPRO.xlsx", "113 KB"], ["30", "MC", "XLSX", "Transition Checklist", "Checks that the handover to operations is complete (general and IT).", ["8.1", "6.1"], "/assets/downloads/plantillas/ES_OPM2-30_Lista_de_Control_de_Transicion_menezesPRO.xlsx", "119 KB"], ["31", "MC", "XLSX", "Business Implementation Checklist", "Checks that the organization is ready and that adoption is progressing.", ["6.10", "8.1"], "/assets/downloads/plantillas/ES_OPM2-31_Lista_de_Control_de_Implementacion_en_el_Negocio_menezesPRO.xlsx", "114 KB"], ["32", "MC", "XLSX", "Stakeholder Checklist", "Checks, phase by phase, that stakeholders are identified and engaged.", ["7.12", "4.2", "5.24", "6.10"], "/assets/downloads/plantillas/ES_OPM2-32_Lista_de_Control_de_Partes_Interesadas_menezesPRO.xlsx", "139 KB"], ["33", "C", "DOCX", "Project End Report", "Final assessment: success, cost, schedule, scope, quality and lessons learned.", ["8.1", "6.2"], "/assets/downloads/plantillas/ES_OPM2-33_Informe_de_Fin_de_Proyecto_menezesPRO.docx", "117 KB"], ["E", "C", "XLSX", "RAM Matrix", "Who approves, reviews, performs or is informed for each activity and artifact.", ["5.15", "4.2"], "/assets/downloads/plantillas/ES_Apendice_E_Matriz_RAM_menezesPRO.xlsx", "165 KB"]];
+let phase='', proc='';
+const ph=document.getElementById('phases'), sel=document.getElementById('proc'), list=document.getElementById('list'), cnt=document.getElementById('count');
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
+[['',C.all],...Object.entries(C.ph)].forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='tpl-chip';b.textContent=v;b.setAttribute('aria-pressed',k===phase);b.onclick=()=>{phase=k;[...ph.children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw();};ph.appendChild(b);});
+Object.keys(C.pr).forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p+' '+C.pr[p];sel.appendChild(o);});
+sel.onchange=()=>{proc=sel.value;draw();};
+function card(t){
+  const procs=t[5].map((p,i)=>'<li class="'+(i?'':'main')+'" title="'+esc(C.pr[p])+'"><a href="'+C.nav+'#guia/proceso/'+C.pid[p]+'">'+p+(i?'':' '+esc(C.pr[p]))+'</a></li>').join('');
+  return '<div class="tpl-card"><div class="tpl-head"><span class="tpl-code">'+t[0]+'</span><p class="tpl-name">'+esc(t[3])+'</p><span class="tpl-fmt">'+t[2]+'</span></div><p class="tpl-desc">'+esc(t[4])+'</p><ul class="tpl-procs">'+procs+'</ul><div class="tpl-dl"><a class="tpl-btn" href="'+t[6]+'" download>'+C.dl+' '+t[2]+'</a><span class="tpl-size">'+t[7]+'</span></div></div>';
+}
+function draw(){
+  const rows=T.filter(t=>(!phase||t[1]===phase)&&(!proc||t[5].includes(proc)));
+  cnt.textContent=rows.length+' '+C.of+' '+T.length+' '+C.tpls;
+  list.innerHTML='';
+  Object.keys(C.ph).forEach(k=>{const g=rows.filter(t=>t[1]===k); if(!g.length)return;
+    const s=document.createElement('section');s.className='tpl-phase';
+    s.innerHTML='<h2><span class="tpl-ph">'+k+'</span>'+esc(C.ph[k])+'</h2><div class="tpl-grid">'+g.map(card).join('')+'</div>';
+    list.appendChild(s);});
+}
+draw();
+</script>
+</body>
+</html>
