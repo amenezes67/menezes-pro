@@ -188,3 +188,20 @@ details.pn-flow li { border: 0; padding: 3px 0; font-size: .88rem; }
 }
 .pn-cta { color: var(--accent, #c6a76a); text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(198,167,106,.5); }
 .pn-cta:hover { color: var(--accent-light, #e3c88e); }
+
+/* ---------- PMBOK 8 ---------- */
+.p8-n { color: var(--text-muted, #858580); font-size: .8rem; margin-left: 4px; }
+.p8-total { margin: 12px 0 0 !important; font-size: .9rem !important; }
+.p8-total a { color: var(--accent, #c6a76a) !important; }
+.p8-news { margin-top: 34px; }
+.p8-bullets { margin: 0; padding: 0 0 0 20px; color: var(--text-secondary, #c2c1bc); line-height: 1.6; }
+.p8-bullets li { padding: 3px 0; }
+.p8-bullets li::marker { color: var(--accent, #c6a76a); }
+.p8-st { display: inline-block; font-size: .72rem; letter-spacing: .04em; padding: 2px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; vertical-align: middle; }
+.p8-st-s { color: var(--text-muted, #858580); border-color: rgba(255,255,255,.2); }
+.p8-st-r { color: var(--accent-light, #e3c88e); border-color: rgba(198,167,106,.5); }
+.p8-st-m { color: #000; background: var(--accent, #c6a76a); border-color: var(--accent, #c6a76a); }
+.p8-legend { display: flex; gap: 10px; margin: 14px 0 0; }
+.p8-eq { color: var(--accent, #c6a76a) !important; font-variant-numeric: tabular-nums; margin-right: 6px; font-size: .9rem; }
+.p8-mx td { height: 44px; }
+.p8-mx td a::after { content: "●"; font-size: .7rem; color: rgba(0,0,0,.6); }
