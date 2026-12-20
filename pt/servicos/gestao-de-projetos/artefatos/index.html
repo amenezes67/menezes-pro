@@ -21,6 +21,9 @@
 <meta name="theme-color" content="#000000">
 <style>
 .tpl { max-width: 1040px; }
+.tpl-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,340px); gap: 40px; align-items: center; }
+.tpl-hero-img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--surface-border); display: block; }
+@media (max-width: 760px) { .tpl-hero { grid-template-columns: 1fr; gap: 22px; } .tpl-hero-img { max-width: 420px; } }
 .tpl-langnote { color: var(--accent-light, #e3c88e); font-size: .92rem; margin: 10px 0 0; }
 .tpl-filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 28px 0 8px; padding: 16px 0; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); }
 .tpl-label { color: var(--text-muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
@@ -64,10 +67,12 @@
 
 <main class="svc-stage" data-stage>
   <article class="svc-detail tpl">
+    <div class="tpl-hero"><div class="tpl-hero-text">
     <p class="svc-kicker">Gestão de Projetos · Modelos</p>
     <h1>Modelos de gerenciamento de projetos</h1>
     <p class="svc-lead">34 modelos gratuitos em Word e Excel, adaptados pela menezes.PRO a partir da metodologia PM². Procure-os por fase ou pelo processo do PMI que precisa executar.</p>
     <p class="tpl-langnote">Os arquivos dos modelos estão em espanhol. Para outros idiomas, consulte o site oficial do PM² indicado abaixo.</p>
+    </div><img class="tpl-hero-img" src="/assets/img/services/templates-square.jpg" width="840" height="840" alt="Escritório da menezes.PRO com modelos PM² de gerenciamento de projetos"></div>
     <div class="tpl-filters">
       <span class="tpl-label">Fase</span>
       <div class="tpl-chips" id="phases"></div>
