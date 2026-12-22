@@ -1,0 +1,99 @@
+/* Página «IA para Gestión de Proyectos». Usa las variables de site.css; el modo claro lo resuelve tema.css. */
+.ia { max-width: 1120px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 56px) 80px; box-sizing: border-box; }
+.ia img { height: auto; }
+.svc-trail { padding: 16px clamp(20px, 4vw, 56px) 0; }
+.ia-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.ia-hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin: 12px 0 20px; text-wrap: balance; }
+.ia-hero .svc-lead { margin: 0; }
+.ia-hero img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.ia-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.ia-actions .hero-button { text-align: center; }
+.ia-sec { margin-top: clamp(64px, 9vw, 104px); scroll-margin-top: 24px; }
+.ia-sec > h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+.ia-sec > .ia-intro { color: var(--text-secondary); font-size: 1.05rem; max-width: 66ch; margin: 0 0 30px; }
+.ia a.ia-a { color: var(--accent-light); border-bottom: 1px solid var(--accent); }
+.ia a.ia-a:hover { color: var(--text-primary); }
+.ia a:focus-visible, .ia button:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+
+/* Asistente y persona */
+.ia-split { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); }
+.ia-split > div { padding: 26px 32px 26px 0; }
+.ia-split > div + div { padding: 26px 0 26px 32px; border-left: 1px solid var(--surface-border); }
+.ia-split h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 12px; color: var(--accent-light); }
+.ia-split ul { list-style: none; margin: 0; padding: 0; }
+.ia-split li { padding: 8px 0; color: var(--text-secondary); }
+
+/* Tareas */
+.ia-tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+.ia-task { display: flex; flex-direction: column; min-width: 0; }
+.ia-task > img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.ia-task h3 { font-size: 1.25rem; font-weight: 600; margin: 18px 0 6px; }
+.ia-task > p { color: var(--text-secondary); font-size: .97rem; margin: 0 0 14px; }
+.ia-prompt { margin-top: auto; background: var(--surface); border: 1px solid var(--surface-border); padding: 14px 16px; }
+.ia-prompt p { margin: 0 0 10px; font-size: .95rem; color: var(--text-primary); }
+.ia-copy { font: inherit; font-size: .88rem; font-weight: 600; min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-light); cursor: pointer; }
+.ia-copy:hover { text-decoration: underline; }
+.ia-task .ia-rec { font-size: .88rem; color: var(--text-muted); margin: 12px 0 0; }
+
+/* Skill propia */
+.ia-own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.ia-own > div > p { color: var(--text-secondary); margin: 0 0 16px; }
+.ia-own ul { margin: 0 0 8px; padding-left: 20px; color: var(--text-secondary); }
+.ia-own li { padding: 4px 0; }
+.ia-own .ia-small { font-size: .88rem; color: var(--text-muted); margin-top: 16px; }
+.ia-demo { margin: 0; border: 1px solid var(--accent); padding: clamp(18px, 3vw, 28px); }
+.ia-demo .ia-q { background: var(--surface); padding: 12px 16px; margin: 0 0 20px; color: var(--text-primary); }
+.ia-bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.ia-bars i { display: block; height: 14px; background: var(--text-muted); width: var(--w); }
+.ia-bars i.ev { background: #c6a76a; }
+.ia-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 16px; border-top: 1px solid var(--surface-border); padding-top: 18px; }
+.ia-kpis dt { font-size: .85rem; color: var(--text-muted); }
+.ia-kpis dd { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ia-demo > p:not(.ia-q) { color: var(--text-secondary); font-size: .97rem; margin: 0; }
+.ia-demo figcaption { color: var(--text-muted); font-size: .85rem; margin-top: 16px; }
+
+/* Catálogo */
+.ia-cat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.ia-item { display: flex; flex-direction: column; border: 1px solid var(--surface-border); min-width: 0; }
+.ia-item[hidden] { display: none; }
+.ia-shot { display: block; width: 100%; aspect-ratio: 40 / 21; object-fit: cover; border-bottom: 1px solid var(--surface-border); }
+.ia-tile { display: flex; align-items: flex-end; padding: 22px 24px; aspect-ratio: 40 / 21; border-bottom: 1px solid var(--surface-border); background: linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,.88)), var(--img) center / cover no-repeat, #101010; color: #e3c88e; font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; }
+.ia-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.ia-body h3 { font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+.ia-body > p { color: var(--text-secondary); font-size: .97rem; margin: 0 0 16px; }
+.ia-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; font-size: .9rem; margin: auto 0 18px; }
+.ia-meta dt { color: var(--text-muted); }
+.ia-meta dd { margin: 0; color: var(--text-primary); }
+.ia-note { color: var(--text-muted); font-size: .92rem; max-width: 76ch; margin: 24px 0 0; }
+
+/* Imagen ancha, PMI y pasos */
+.ia-wide { margin: clamp(64px, 9vw, 104px) 0 0; }
+.ia-wide img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.ia-wide figcaption { font-size: 1.05rem; color: var(--text-secondary); margin-top: 14px; max-width: 66ch; }
+.ia-rows { border-top: 1px solid var(--surface-border); }
+.ia-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--surface-border); }
+.ia-row h3 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.ia-row p { margin: 0; color: var(--text-secondary); max-width: 66ch; }
+.ia-row p + p { margin-top: 8px; }
+.ia-steps { margin: 0; padding-left: 24px; color: var(--text-secondary); max-width: 70ch; }
+.ia-steps li { padding: 7px 0 7px 6px; }
+.ia-steps li::marker { color: var(--accent); font-weight: 600; }
+.ia-check { border-left: 2px solid var(--accent); padding-left: 22px; margin-top: 32px; max-width: 70ch; }
+.ia-check h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 8px; }
+.ia-check ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+.ia-check li { padding: 4px 0; }
+
+html[data-theme="light"] .ia-prompt, html[data-theme="light"] .ia-demo .ia-q { background: #f6f4ef; }
+
+@media (max-width: 900px) {
+  .ia-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ia-own { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ia-hero, .ia-tasks, .ia-cat, .ia-split { grid-template-columns: minmax(0, 1fr); }
+  .ia-hero img { aspect-ratio: 3 / 2; object-position: 50% 30%; }
+  .ia-actions .hero-button { width: 100%; }
+  .ia-split > div, .ia-split > div + div { padding: 22px 0; border-left: 0; }
+  .ia-split > div + div { border-top: 1px solid var(--surface-border); }
+  .ia-row { grid-template-columns: minmax(0, 1fr); }
+}
