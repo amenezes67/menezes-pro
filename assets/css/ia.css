@@ -83,7 +83,7 @@
 .ia-check ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
 .ia-check li { padding: 4px 0; }
 
-html[data-theme="light"] .ia-prompt, html[data-theme="light"] .ia-demo .ia-q { background: #f6f4ef; }
+html[data-theme="light"] .ia-prompt, html[data-theme="light"] .ia-demo .ia-q { background: #f8f7f3; }
 
 @media (max-width: 900px) {
   .ia-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }

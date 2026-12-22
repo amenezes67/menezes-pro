@@ -17,16 +17,17 @@
 
 html { color-scheme: dark; }
 html[data-theme="light"] {
-  color-scheme: light;
-  --background: #ffffff;
-  --background-secondary: #f6f4ef;
+  /* "only" evita que el navegador del móvil oscurezca la página por su cuenta (tema oscuro forzado) */
+  color-scheme: only light;
+  --background: #eeece6; /* hueso */
+  --background-secondary: #f8f7f3;
   --surface: rgba(0, 0, 0, 0.025);
   --surface-border: rgba(0, 0, 0, 0.17);
   --text-primary: #141414;
   --text-secondary: #43423e;
-  --text-muted: #696862;
+  --text-muted: #5f5e58;
   /* Dorado más oscuro para que el texto se lea sobre blanco */
-  --accent: #80632a;
+  --accent: #775b24;
   --accent-light: #6f5522;
 }
 
@@ -39,8 +40,8 @@ html[data-theme="light"] :is(
 ) { background: #c6a76a; border-color: #c6a76a; color: #000; }
 html[data-theme="light"] :is(.hero-button-primary:hover, .hero-button-primary:focus-visible) { background: #d8bb80; border-color: #d8bb80; }
 
-/* Logo e ilustración: versiones para fondo blanco */
-html[data-theme="light"] :is(.svc-brand img, .brand-logo) { content: url("/assets/img/ui/logo-horizontal-white.png"); }
+/* Logo e ilustración: versiones para fondo claro (sin fondo propio) */
+html[data-theme="light"] :is(.svc-brand img, .brand-logo) { content: url("/assets/img/ui/logo-horizontal-light.png"); }
 html[data-theme="light"] .hero-arrow img { content: url("/assets/img/ui/pro-cloud-arrow-light.webp"); }
 
 /* Portada y tarjetas */
@@ -49,7 +50,7 @@ html[data-theme="light"] .hero::after { background: none; }
 html[data-theme="light"] .hero-button-secondary { background: transparent; }
 html[data-theme="light"] :is(.area-card, .svc-card) { background: transparent; }
 html[data-theme="light"] :is(.area-card:hover, .svc-card:hover, .svc-card:focus-within, .svc-area.is-open) { background: rgba(198, 167, 106, .12); }
-html[data-theme="light"] .svc-opening { background: #fff !important; }
+html[data-theme="light"] .svc-opening { background: var(--background) !important; }
 
 /* Las tarjetas con foto siguen oscuras (el texto va sobre la imagen); al desplegarse pasan a claro */
 html[data-theme="light"] .area-card.has-media:not(.is-open) {
