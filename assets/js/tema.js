@@ -27,7 +27,7 @@
   function paint() {
     var light = isLight();
     Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) {
-      m.setAttribute("content", light ? "#eeece6" : "#000000");
+      m.setAttribute("content", light ? "#f2f2f2" : "#000000");
     });
     if (!btn) return;
     var label = light ? t.dark : t.light;

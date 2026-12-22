@@ -19,8 +19,8 @@ html { color-scheme: dark; }
 html[data-theme="light"] {
   /* "only" evita que el navegador del móvil oscurezca la página por su cuenta (tema oscuro forzado) */
   color-scheme: only light;
-  --background: #eeece6; /* hueso */
-  --background-secondary: #f8f7f3;
+  --background: #f2f2f2;
+  --background-secondary: #fafafa;
   --surface: rgba(0, 0, 0, 0.025);
   --surface-border: rgba(0, 0, 0, 0.17);
   --text-primary: #141414;
