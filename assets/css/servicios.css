@@ -246,3 +246,16 @@ body.svc .svc-stage { width: 100%; }
 .dcma-refs a { color: var(--accent-light, #e3c88e); text-decoration: none; }
 .dcma-refs a:hover { text-decoration: underline; }
 @media (max-width: 720px) { .dcma-table td:nth-child(4) { white-space: normal; } }
+
+/* Encabezado con la foto de la tarjeta, igual que en la página de IA */
+.svc-hero.has-photo { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: clamp(36px, 5vw, 64px); }
+.svc-hero.has-photo h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin: 0 0 20px; text-wrap: balance; }
+.svc-hero.has-photo .svc-lead { margin: 0; }
+.svc-hero.has-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 640px) {
+  .svc-hero.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .svc-hero.has-photo img { aspect-ratio: 3 / 2; }
+}
+/* Margen lateral en estas páginas: en móvil el texto quedaba pegado al borde */
+body.svc main.svc-stage:has(.has-photo) { max-width: 1232px; padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 56px) 80px; }
+body.svc:has(.has-photo) .svc-trail { padding: 16px clamp(20px, 4vw, 56px) 0; }
