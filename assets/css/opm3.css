@@ -1,0 +1,58 @@
+/* Página de la evaluación OPM3. Usa las variables de site.css, así que sigue el modo día / noche. */
+.o3 .svc-table-wrap td:nth-child(n) { font-family: inherit; font-weight: 400; color: var(--text-secondary); vertical-align: top; line-height: 1.5; }
+.o3 .svc-table-wrap td:first-child, .o3 .svc-table-wrap tbody th { color: var(--text-primary); font-weight: 600; }
+.o3 .svc-table-wrap tbody th { font-size: .95rem; letter-spacing: 0; text-transform: none; vertical-align: top; }
+.o3 .o3-num { text-align: right; font-variant-numeric: tabular-nums; }
+.o3 tfoot td { border-top: 1px solid var(--accent); }
+.o3 .svc-table-wrap tfoot td { color: var(--text-primary); font-weight: 600; }
+.o3-note { color: var(--text-muted); font-size: .92rem; line-height: 1.55; max-width: 72ch; margin: 16px 0 0; }
+.o3 .dcma-body + .o3-fig { margin-top: 26px; }
+.o3-h3 { font-size: 1.1rem; font-weight: 600; margin: 34px 0 10px; color: var(--text-primary); }
+
+/* Tres dominios apoyados sobre los habilitadores */
+.o3-fig { margin: 0; }
+.o3-fig figcaption { color: var(--text-muted); font-size: .88rem; margin-top: 12px; }
+.o3-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.o3-block { border: 1px solid var(--surface-border); padding: 20px 20px 22px; }
+.o3-block h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 6px; }
+.o3-block p { margin: 0; color: var(--text-secondary); font-size: .95rem; line-height: 1.5; }
+.o3-block .o3-count { color: var(--text-primary); font-size: .95rem; margin-top: 14px; }
+.o3-count strong { display: block; color: var(--accent); font-size: 2rem; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.o3-base { grid-column: 1 / -1; background: #c6a76a; border-color: #c6a76a; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; }
+.o3-base h3, .o3-block.o3-base p, .o3-base .o3-count strong { color: #000; }
+.o3-block.o3-base .o3-count { margin-top: 0; }
+
+/* Etapas: cada una sube un escalón */
+.o3-stairs { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.o3-stairs li { border-top: 3px solid #c6a76a; background: var(--surface); padding: 16px 16px 18px; min-height: var(--h); }
+.o3-stairs h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+.o3-stairs p { margin: 0; color: var(--text-secondary); font-size: .93rem; line-height: 1.5; }
+
+/* Barras: ejemplo de puntuación y caso */
+.o3-bars { margin: 22px 0 0; display: grid; gap: 12px; }
+.o3-bar { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px; gap: 14px; align-items: center; font-size: .95rem; color: var(--text-secondary); }
+.o3-bar dt { color: var(--text-primary); }
+.o3-bar dd { margin: 0; }
+.o3-track { display: block; height: 14px; background: var(--surface-border); }
+.o3-track i { display: block; height: 100%; width: var(--w); background: #c6a76a; }
+.o3-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.o3-chips { margin-top: 18px; }
+.o3-cta { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--surface-border); }
+.o3-cta p { color: var(--text-secondary); max-width: 66ch; margin: 0 0 14px; }
+
+@media (max-width: 760px) {
+  .o3-pillars { grid-template-columns: minmax(0, 1fr); }
+  .o3-base { grid-template-columns: minmax(0, 1fr); }
+  .o3-stairs { grid-template-columns: minmax(0, 1fr); }
+  .o3-stairs li { min-height: 0; }
+  .o3-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
+  .o3-bar dt { grid-column: 1 / -1; }
+}
+.o3-after { margin-top: 20px; }
+.o3-pillars > .o3-block:not(.o3-base) { display: flex; flex-direction: column; }
+.o3-pillars > .o3-block:not(.o3-base) .o3-count { margin-top: auto; padding-top: 14px; }
+body.svc:has(.o3) .svc-trail { padding: 16px clamp(20px, 4vw, 56px) 0; }
+@media (max-width: 760px) {
+  /* Las tablas de dos y tres columnas caben en el móvil; la de cuatro se desplaza */
+  .o3 .svc-table-wrap table:not(:has(th:nth-child(4))) { min-width: 0; }
+}
