@@ -284,6 +284,11 @@ details.pn-flow li { border: 0; padding: 3px 0; font-size: .88rem; }
 .o3q-ask { border: 0; margin: 0 0 20px; padding: 0; color: var(--text-secondary, #c2c1bc); }
 .o3q-ask legend { padding: 0; }
 .o3q-msg { min-height: 1.5em; margin: 14px 0 0; color: var(--text-primary, #f4f3ef); }
+.o3q-warn { padding: 14px 16px; border: 1px solid #d9705a; border-radius: 8px; max-width: 80ch; }
+.o3q-warn strong { display: block; margin-bottom: 4px; }
+.o3q-done:focus { outline: none; }
+.pn-view .o3q-done h3 { font-size: 1.4rem; }
+.o3q-done .o3q-acts { margin-top: 18px; }
 .o3q-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .pn-view .o3q-btn[disabled] { opacity: .6; cursor: default; }
 .o3q-ctx { margin: -10px 0 26px; }

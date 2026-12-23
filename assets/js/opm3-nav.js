@@ -21,8 +21,8 @@
           ev: { start: "Do your own self-assessment", go: "Continue your self-assessment", browse: "Back to browsing", results: "See results", back: "Keep answering", csv: "Download for Excel", wipe: "Delete my answers", sure: "Delete everything?",
                 lead: "For each question, mark the option that best describes your organization. To undo an answer, click it again.", pdf: "Download PDF", form: { title: "Your organization's details", lead: "The PDF is created on your device with your results and your answers for the current selection. menezes.PRO receives the details in this form and a summary of your score, but not your individual answers.",
                   f: { company: "Company", address: "Address", city: "City", country: "Country", name: "Your name", role: "Position", email: "Email", phone: "Phone" }, req: "Fields marked with * are required.",
-                  agree: "I agree that menezes.PRO may receive and store these details and the summary of my score. *", ask: "Would you like us to contact you about a possible in-depth assessment? *", yes: "Yes, contact me", no: "No, thank you", go: "Send and download PDF", busy: "Preparing the PDF…", ok: "Done: the PDF has been downloaded and we have received your details and score. Thank you.",
-                  noMail: "The PDF has been downloaded, but your details could not be sent. If you would like us to contact you, write to us from the contact page.", fail: "The PDF could not be created. Please try again.", missing: "Fill in the required fields, tick the consent box and answer the last question.", close: "Cancel" },
+                  agree: "I agree that menezes.PRO may receive and store these details and the summary of my score. *", ask: "Would you like us to contact you about a possible in-depth assessment? *", yes: "Yes, contact me", no: "No, thank you", go: "Send and download PDF", busy: "Preparing the PDF…", sending: "PDF downloaded. Sending your details…", okT: "Your details were sent", ok: "The PDF is in your downloads folder and we have received your details and score. Thank you.", again: "Download the PDF again", noT: "Your details could not be sent",
+                  noMail: "The PDF has been downloaded, but we did not receive your details. You can try again. If you would like us to contact you, write to us from the contact page.", fail: "The PDF could not be created. Please try again.", missing: "Fill in the required fields, tick the consent box and answer the last question.", close: "Cancel" },
                 rep: { title: "OPM3® self-assessment", by: "Prepared for", date: "Date", scope: "Scope", all: "All domains", contact: "Contact", answers: "Answers", top: "The 15 lowest-scoring gaps. The complete answers follow.", page: "Page",
                   note: "Self-assessment completed by the organization itself with the menezes.PRO tool. It is a guide only: it is not an official PMI assessment or a certification, and menezes.PRO has not verified the answers. OPM3 and PMI are registered marks of the Project Management Institute, Inc." },
                 priv: "Your answers are saved in this browser. menezes.PRO only receives a summary of your score if you request the PDF.",
@@ -48,8 +48,8 @@
           ev: { start: "Haga su propia autoevaluación", go: "Continuar su autoevaluación", browse: "Volver a la consulta", results: "Ver resultados", back: "Seguir respondiendo", csv: "Descargar para Excel", wipe: "Borrar mis respuestas", sure: "¿Borrar todo?",
                 lead: "En cada pregunta, marque la opción que mejor describe a su organización. Para quitar una respuesta, vuelva a pulsarla.", pdf: "Descargar PDF", form: { title: "Datos de su organización", lead: "El PDF se crea en su equipo con los resultados y las respuestas de la selección actual. menezes.PRO recibe los datos de este formulario y un resumen de su puntaje, pero no cada una de sus respuestas.",
                   f: { company: "Empresa", address: "Dirección", city: "Ciudad", country: "País", name: "Su nombre", role: "Cargo", email: "Correo electrónico", phone: "Teléfono" }, req: "Los campos con * son obligatorios.",
-                  agree: "Acepto que menezes.PRO reciba y conserve estos datos y el resumen de mi puntaje. *", ask: "¿Desea que lo contactemos para una posible evaluación exhaustiva? *", yes: "Sí, contáctenme", no: "No, gracias", go: "Enviar y descargar PDF", busy: "Preparando el PDF…", ok: "Listo: el PDF se descargó y recibimos sus datos y su puntaje. Gracias.",
-                  noMail: "El PDF se descargó, pero no se pudieron enviar sus datos. Si quiere que lo contactemos, escríbanos desde la página de contacto.", fail: "No se pudo crear el PDF. Inténtelo de nuevo.", missing: "Complete los campos obligatorios, marque la casilla de consentimiento y responda la última pregunta.", close: "Cancelar" },
+                  agree: "Acepto que menezes.PRO reciba y conserve estos datos y el resumen de mi puntaje. *", ask: "¿Desea que lo contactemos para una posible evaluación exhaustiva? *", yes: "Sí, contáctenme", no: "No, gracias", go: "Enviar y descargar PDF", busy: "Preparando el PDF…", sending: "PDF descargado. Enviando sus datos…", okT: "Sus datos se enviaron", ok: "El PDF está en su carpeta de descargas y recibimos sus datos y su puntaje. Gracias.", again: "Descargar el PDF otra vez", noT: "No se pudieron enviar sus datos",
+                  noMail: "El PDF se descargó, pero no recibimos sus datos. Puede intentarlo de nuevo. Si quiere que lo contactemos, escríbanos desde la página de contacto.", fail: "No se pudo crear el PDF. Inténtelo de nuevo.", missing: "Complete los campos obligatorios, marque la casilla de consentimiento y responda la última pregunta.", close: "Cancelar" },
                 rep: { title: "Autoevaluación OPM3®", by: "Preparada para", date: "Fecha", scope: "Alcance", all: "Todos los dominios", contact: "Contacto", answers: "Respuestas", top: "Las 15 brechas de menor puntaje. Más abajo están todas las respuestas.", page: "Página",
                   note: "Autoevaluación realizada por la propia organización con la herramienta de menezes.PRO. Es orientativa: no es una evaluación oficial del PMI ni una certificación, y menezes.PRO no ha verificado las respuestas. OPM3 y PMI son marcas registradas del Project Management Institute, Inc." },
                 priv: "Sus respuestas se guardan en este navegador. menezes.PRO solo recibe un resumen de su puntaje si usted pide el PDF.",
@@ -75,8 +75,8 @@
           ev: { start: "Faça sua própria autoavaliação", go: "Continuar sua autoavaliação", browse: "Voltar à consulta", results: "Ver resultados", back: "Continuar respondendo", csv: "Baixar para Excel", wipe: "Apagar minhas respostas", sure: "Apagar tudo?",
                 lead: "Em cada pergunta, marque a opção que melhor descreve sua organização. Para remover uma resposta, clique nela de novo.", pdf: "Baixar PDF", form: { title: "Dados da sua organização", lead: "O PDF é criado no seu computador com os resultados e as respostas da seleção atual. A menezes.PRO recebe os dados deste formulário e um resumo da sua pontuação, mas não cada uma das suas respostas.",
                   f: { company: "Empresa", address: "Endereço", city: "Cidade", country: "País", name: "Seu nome", role: "Cargo", email: "E-mail", phone: "Telefone" }, req: "Os campos com * são obrigatórios.",
-                  agree: "Concordo que a menezes.PRO receba e guarde estes dados e o resumo da minha pontuação. *", ask: "Deseja que entremos em contato para uma possível avaliação aprofundada? *", yes: "Sim, entrem em contato", no: "Não, obrigado", go: "Enviar e baixar PDF", busy: "Preparando o PDF…", ok: "Pronto: o PDF foi baixado e recebemos seus dados e sua pontuação. Obrigado.",
-                  noMail: "O PDF foi baixado, mas não foi possível enviar seus dados. Se quiser que entremos em contato, escreva pela página de contato.", fail: "Não foi possível criar o PDF. Tente de novo.", missing: "Preencha os campos obrigatórios, marque a caixa de consentimento e responda à última pergunta.", close: "Cancelar" },
+                  agree: "Concordo que a menezes.PRO receba e guarde estes dados e o resumo da minha pontuação. *", ask: "Deseja que entremos em contato para uma possível avaliação aprofundada? *", yes: "Sim, entrem em contato", no: "Não, obrigado", go: "Enviar e baixar PDF", busy: "Preparando o PDF…", sending: "PDF baixado. Enviando seus dados…", okT: "Seus dados foram enviados", ok: "O PDF está na sua pasta de downloads e recebemos seus dados e sua pontuação. Obrigado.", again: "Baixar o PDF novamente", noT: "Não foi possível enviar seus dados",
+                  noMail: "O PDF foi baixado, mas não recebemos seus dados. Você pode tentar de novo. Se quiser que entremos em contato, escreva pela página de contato.", fail: "Não foi possível criar o PDF. Tente de novo.", missing: "Preencha os campos obrigatórios, marque a caixa de consentimento e responda à última pergunta.", close: "Cancelar" },
                 rep: { title: "Autoavaliação OPM3®", by: "Preparada para", date: "Data", scope: "Escopo", all: "Todos os domínios", contact: "Contato", answers: "Respostas", top: "As 15 lacunas de menor pontuação. Mais abaixo estão todas as respostas.", page: "Página",
                   note: "Autoavaliação feita pela própria organização com a ferramenta da menezes.PRO. É orientativa: não é uma avaliação oficial do PMI nem uma certificação, e a menezes.PRO não verificou as respostas. OPM3 e PMI são marcas registradas do Project Management Institute, Inc." },
                 priv: "Suas respostas ficam salvas neste navegador. A menezes.PRO só recebe um resumo da sua pontuação se você pedir o PDF.",
@@ -320,11 +320,20 @@
              f: part(function (x) { return x.proc && x.d === "f"; }), g: part(function (x) { return x.proc && x.d === "g"; }), y: part(function (x) { return x.proc && x.d === "y"; }),
              stages: [0, 1, 2, 3].map(function (i) { return part(function (x) { return x.s === i; }); }) };
   }
+  /* Enviado: la confirmación ocupa el lugar del formulario para que no pase inadvertida */
+  function done(fm, save) {
+    var F = T.ev.form, box = document.createElement("div");
+    box.className = "o3q-form o3q-done"; box.tabIndex = -1; box.setAttribute("role", "status");
+    box.innerHTML = '<h3><span aria-hidden="true">✓</span> ' + F.okT + '</h3><p class="p7-p">' + F.ok + '</p><div class="o3q-acts"><button type="button" class="o3q-btn o3q-btn--ghost">' + F.again + "</button></div>";
+    box.querySelector("button").addEventListener("click", function () { save(T.ev.file + ".pdf"); });
+    if (!fm.parentNode) return;
+    fm.replaceWith(box); box.focus({ preventScroll: true }); box.scrollIntoView({ block: "center" });
+  }
   function onSubmit(root, e) {
     var fm = e.target;
     if (!fm.hasAttribute("data-o3-form")) return;
     e.preventDefault();
-    var F = T.ev.form, msg = fm.querySelector(".o3q-msg"), btn = fm.querySelector('[type="submit"]'), data = {}, sent;
+    var F = T.ev.form, msg = fm.querySelector(".o3q-msg"), btn = fm.querySelector('[type="submit"]'), data = {};
     FIELDS.forEach(function (f) { data[f[0]] = fm.elements[f[0]].value.trim(); });
     var missing = FIELDS.filter(function (f) { return f[1] && !data[f[0]]; })[0];
     if (missing || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !fm.elements.consent.checked || !fm.elements.contact.value) {
@@ -334,15 +343,23 @@
     }
     load();
     if (!tally(match(st)).done) { msg.textContent = T.ev.none; return; }
-    btn.disabled = true; msg.textContent = F.busy;
-    /* Primero el PDF: si no se puede crear, no se envía nada */
+    btn.disabled = true; btn.textContent = msg.textContent = F.busy; msg.className = "o3q-msg";
+    /* Primero el PDF: si no se puede crear, no se envía nada. El envío puede tardar varios segundos;
+       keepalive evita que se corte si la persona cierra la página al recibir el archivo. */
     pdfReady().then(function () { return window.OPM3PDF(model(data)); }).then(function (save) {
       var body = { trap: fm.elements.o3_check.value, consent: true, contact: fm.elements.contact.value, score: summary(), lang: L, page: location.pathname };
       FIELDS.forEach(function (f) { body[f[0]] = data[f[0]]; });
-      return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      save(T.ev.file + ".pdf");
+      btn.textContent = msg.textContent = F.sending;
+      return fetch(ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.ok ? r.json() : { ok: false }; }).catch(function () { return { ok: false }; })
-        .then(function (r) { sent = r.ok; save(T.ev.file + ".pdf"); msg.textContent = sent ? F.ok : F.noMail; });
-    }).catch(function (err) { console.error(err); msg.textContent = F.fail; }).then(function () { btn.disabled = false; });
+        .then(function (r) { if (r.ok) done(fm, save); else warn(F.noT, F.noMail); });
+    }).catch(function (err) { console.error(err); warn("", F.fail); }).then(function () { btn.disabled = false; btn.textContent = F.go; });
+    function warn(title, text) {
+      msg.className = "o3q-msg o3q-warn";
+      msg.innerHTML = (title ? "<strong>" + title + "</strong>" : "") + text;
+      msg.scrollIntoView({ block: "center" });
+    }
   }
 
   /* Todas las preguntas filtradas, con o sin respuesta; separador ";" en ES/PT, que es el que espera Excel */
