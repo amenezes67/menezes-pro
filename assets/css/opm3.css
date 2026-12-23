@@ -149,3 +149,11 @@ body.svc:has(.o3) .svc-trail { padding: 16px clamp(20px, 4vw, 56px) 0; }
 .o3-self { margin-top: 26px; }
 .o3-self p { color: var(--text-secondary); max-width: 66ch; margin: 0 0 14px; }
 .o3 h2 a, .o3 th a { color: inherit; text-decoration: underline; text-decoration-color: #c6a76a; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* Encabezado con la foto de la tarjeta, completa para que se lea la pantalla. El margen ya lo pone .dcma */
+body.svc main.svc-stage:has(.o3) { padding: 0; }
+.o3 .svc-hero.has-photo { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 44px); margin-bottom: 0; }
+.o3 .svc-hero.has-photo h1 { font-size: clamp(2.2rem, 4.4vw, 3.2rem); }
+.o3 .svc-hero.has-photo img { aspect-ratio: 4 / 3; }
+.o3 > .svc-hero + .dcma-h2 { margin-top: 44px; }
+@media (max-width: 760px) { .o3 .svc-hero.has-photo { grid-template-columns: minmax(0, 1fr); } }
