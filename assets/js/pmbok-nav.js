@@ -247,6 +247,7 @@
     }).catch(function () { view.innerHTML = bar(ed, "opm3") + '<p class="pn-meta">' + T.notFound + "</p>"; });
   }
 
+  if (O3) view.addEventListener("click", function (e) { O3.onClick(view, e); });
   view.addEventListener("input", function (e) {
     if (e.target.hasAttribute("data-o3")) return O3.onInput(view, e.target);
     if (!e.target.hasAttribute("data-filter")) return;
