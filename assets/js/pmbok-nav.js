@@ -238,12 +238,15 @@
     }).catch(function () { view.innerHTML = bar(ed, "mapa") + nf; });
   }
 
+  var firstHash = location.hash;
   function renderOpm3(ed, parts) {
     var at = location.hash;
     O3.ready(root.getAttribute("data-opm3") || "/assets/data/opm3-nav.json").then(function () {
       if (location.hash !== at) return;
       view.innerHTML = bar(ed, "opm3") + O3.view(ed, parts[2], DATA);
-      scrollTop(parts);
+      /* Quien llega desde un enlace de otra página ve la autoevaluación, no la introducción del navegador */
+      if (at === firstHash) root.scrollIntoView({ behavior: "instant", block: "start" }); else scrollTop(parts);
+      firstHash = null;
     }).catch(function () { view.innerHTML = bar(ed, "opm3") + '<p class="pn-meta">' + T.notFound + "</p>"; });
   }
 

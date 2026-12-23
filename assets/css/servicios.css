@@ -259,3 +259,10 @@ body.svc .svc-stage { width: 100%; }
 /* Margen lateral en estas páginas: en móvil el texto quedaba pegado al borde */
 body.svc main.svc-stage:has(.has-photo) { max-width: 1232px; padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 56px) 80px; }
 body.svc:has(.has-photo) .svc-trail { padding: 16px clamp(20px, 4vw, 56px) 0; }
+
+/* Botón visible: dorado el principal, con borde el secundario */
+.svc-btn, .svc-actions .svc-btn { display: inline-block; background: #c6a76a; color: #000; border: 1px solid #c6a76a; border-radius: 999px; padding: 10px 20px; font-size: .95rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.svc-btn:hover, .svc-actions .svc-btn:hover { background: #d8bb80; color: #000; }
+.svc-actions .svc-btn--ghost, .svc-actions .svc-btn--ghost:hover { background: transparent; color: var(--text-primary, #f4f3ef); }
+.svc-btn:focus-visible { outline: 2px solid var(--accent-light, #e3c88e); outline-offset: 2px; }
+.svc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
