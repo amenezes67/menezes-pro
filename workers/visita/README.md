@@ -23,10 +23,10 @@ Para cambiar remitente, destino u orígenes permitidos, editar `[vars]` en `wran
 ## Formulario de la autoevaluación OPM3
 
 `POST /api/opm3` recibe los datos de la empresa cuando alguien descarga el PDF de la autoevaluación
-(`/assets/js/opm3-pdf.js`), un resumen de su puntaje y si desea contacto para una evaluación exhaustiva. El aviso sale desde `OPM3_SelfAssessment@menezes.pro` y llega a la casilla de
+(`/assets/js/opm3-pdf.js`), un resumen de su puntaje y si desea contacto para una evaluación exhaustiva. El aviso sale desde `opm3_selfassessment@menezes.pro` y llega a la casilla de
 `TO_ADDRESS`. Para que llegue a otra casilla verificada: `npx wrangler secret put OPM3_TO_ADDRESS`.
 Para recibir también lo que se escriba directamente a esa dirección, crear en Email Routing una regla
-`OPM3_SelfAssessment@menezes.pro` → casilla verificada. Después de cambiar este código: `npx wrangler deploy`.
+`opm3_selfassessment@menezes.pro` → casilla verificada. Después de cambiar este código: `npx wrangler deploy`.
 
 ## Prueba
 

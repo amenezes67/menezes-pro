@@ -19,5 +19,5 @@ name = "EMAIL"
 [vars]
 FROM_ADDRESS = "web@menezes.pro"
 # Remitente de los avisos de la autoevaluación OPM3. Llegan a TO_ADDRESS, o al secreto OPM3_TO_ADDRESS si existe.
-OPM3_ADDRESS = "OPM3_SelfAssessment@menezes.pro"
+OPM3_ADDRESS = "opm3_selfassessment@menezes.pro"
 ALLOWED_ORIGINS = "https://menezes.pro,https://www.menezes.pro"
