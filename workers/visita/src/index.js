@@ -17,6 +17,7 @@ const FORMS = {
     fields: ["company", "address", "city", "country", "name", "role", "email", "phone", "lang", "page"],
     required: ["company", "address", "country", "name"],
     needsConsent: true,
+    keepTrapped: true,
     title: "Nueva autoevaluación OPM3 descargada en menezes.pro",
     subject: (d, data) => (data.contact === "yes" ? "[Pide contacto] " : "") + "Autoevaluación OPM3: " + d.company,
     consent: "La persona aceptó que menezes.PRO reciba y conserve estos datos y el resumen de su puntaje.",
@@ -103,8 +104,10 @@ export default {
     let data;
     try { data = await request.json(); } catch { return json({ ok: false }, 400, okOrigin); }
 
-    // Trampa para bots: el campo "website" está oculto para las personas.
-    if (data && data.website) return json({ ok: true }, 200, okOrigin);
+    // Trampa para bots: un campo oculto para las personas. El autocompletado del navegador puede llenarlo,
+    // así que el formulario de OPM3 se envía igual, marcado para revisar, y no se pierde ningún contacto.
+    const trapped = Boolean(data && (data.website || data.trap));
+    if (trapped && !form.keepTrapped) return json({ ok: true }, 200, okOrigin);
 
     const d = {};
     for (const k of form.fields) d[k] = clean(data?.[k], k === "page" || k === "address" ? 200 : 120);
@@ -131,7 +134,7 @@ export default {
       `From: ${encodeHeader("Menezes.PRO web")} <${from}>`,
       `To: <${to}>`,
       `Reply-To: <${d.email}>`,
-      `Subject: ${encodeHeader(form.subject(d, data))}`,
+      `Subject: ${encodeHeader((trapped ? "[Revisar] " : "") + form.subject(d, data))}`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@menezes.pro>`,
       "MIME-Version: 1.0",

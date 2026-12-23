@@ -280,7 +280,7 @@
     var F = T.ev.form;
     return '<form class="o3q-form" data-o3-form novalidate><h3>' + F.title + '</h3><p class="p7-p">' + F.lead + '</p><div class="o3q-fields">' + FIELDS.map(function (f) {
       return "<label><span>" + F.f[f[0]] + (f[1] ? " *" : "") + '</span><input class="pn-search" name="' + f[0] + '" type="' + ({ email: "email", phone: "tel" }[f[0]] || "text") + '" maxlength="' + (f[0] === "address" ? 200 : 120) + '" autocomplete="' + f[2] + '"' + (f[1] ? " required" : "") + "></label>";
-    }).join("") + '</div><input class="o3q-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    }).join("") + '</div><input class="o3q-hp" name="o3_check" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<label class="o3q-agree"><input type="checkbox" name="consent" required><span>' + F.agree + '</span></label><fieldset class="o3q-ask"><legend>' + F.ask + '</legend><span class="o3q-opts">' +
       [["yes", F.yes], ["no", F.no]].map(function (o) { return '<label><input type="radio" name="contact" value="' + o[0] + '" required>' + o[1] + "</label>"; }).join("") + '</span></fieldset><div class="o3q-acts"><button type="submit" class="o3q-btn">' + F.go +
       '</button><button type="button" class="o3q-btn o3q-btn--ghost" data-o3-pdf-close>' + F.close + '</button></div><p class="o3q-msg" role="status">' + F.req + "</p></form>";
@@ -337,7 +337,7 @@
     btn.disabled = true; msg.textContent = F.busy;
     /* Primero el PDF: si no se puede crear, no se envía nada */
     pdfReady().then(function () { return window.OPM3PDF(model(data)); }).then(function (save) {
-      var body = { website: fm.elements.website.value, consent: true, contact: fm.elements.contact.value, score: summary(), lang: L, page: location.pathname };
+      var body = { trap: fm.elements.o3_check.value, consent: true, contact: fm.elements.contact.value, score: summary(), lang: L, page: location.pathname };
       FIELDS.forEach(function (f) { body[f[0]] = data[f[0]]; });
       return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.ok ? r.json() : { ok: false }; }).catch(function () { return { ok: false }; })
