@@ -1,11 +1,33 @@
-// Recibe POST /api/visita con los datos del formulario de primera visita
-// y los envía por correo a contacto_web@menezes.pro con Cloudflare Email Routing.
+// Recibe los formularios del sitio y los envía por correo con Cloudflare Email Routing:
+//   POST /api/visita  formulario de primera visita
+//   POST /api/opm3    datos de la empresa al descargar el PDF de la autoevaluación OPM3
 import { EmailMessage } from "cloudflare:email";
 
-const FIELDS = ["name", "email", "country", "phone", "profession", "industry", "lang", "page"];
+const FORMS = {
+  "/api/visita": {
+    fields: ["name", "email", "country", "phone", "profession", "industry", "lang", "page"],
+    required: ["name"],
+    title: "Nuevo visitante registrado en menezes.pro",
+    subject: (d) => "Nuevo visitante: " + d.name,
+    consent: "El visitante aceptó ser contactado con estos datos.",
+    from: (env) => env.FROM_ADDRESS,
+    to: (env) => env.TO_ADDRESS,
+  },
+  "/api/opm3": {
+    fields: ["company", "address", "city", "country", "name", "role", "email", "phone", "lang", "page"],
+    required: ["company", "address", "country", "name"],
+    needsConsent: true,
+    title: "Nueva autoevaluación OPM3 descargada en menezes.pro",
+    subject: (d) => "Autoevaluación OPM3: " + d.company,
+    consent: "La persona aceptó que menezes.PRO reciba estos datos y la contacte.",
+    from: (env) => env.OPM3_ADDRESS,
+    to: (env) => env.OPM3_TO_ADDRESS || env.TO_ADDRESS,
+  },
+};
 const LABELS = {
   name: "Nombre", email: "Correo", country: "País", phone: "Teléfono",
   profession: "Profesión", industry: "Industria", lang: "Idioma", page: "Página",
+  company: "Empresa", address: "Dirección", city: "Ciudad", role: "Cargo",
 };
 
 function json(body, status, origin) {
@@ -34,6 +56,9 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const okOrigin = allowed.includes(origin) ? origin : "";
 
+    const form = FORMS[new URL(request.url).pathname.replace(/\/$/, "")];
+    if (!form) return json({ ok: false }, 404, okOrigin);
+
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
@@ -54,29 +79,30 @@ export default {
     if (data && data.website) return json({ ok: true }, 200, okOrigin);
 
     const d = {};
-    for (const k of FIELDS) d[k] = clean(data?.[k], k === "page" ? 200 : 120);
-    if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+    for (const k of form.fields) d[k] = clean(data?.[k], k === "page" || k === "address" ? 200 : 120);
+    if (form.needsConsent && data?.consent !== true) return json({ ok: false, error: "consent" }, 400, okOrigin);
+    if (form.required.some((k) => !d[k]) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
       return json({ ok: false, error: "invalid" }, 400, okOrigin);
     }
 
     const when = new Date().toISOString();
     const body = [
-      "Nuevo visitante registrado en menezes.pro",
+      form.title,
       "",
-      ...FIELDS.map((k) => `${LABELS[k]}: ${d[k] || "-"}`),
+      ...form.fields.map((k) => `${LABELS[k]}: ${d[k] || "-"}`),
       `Fecha (UTC): ${when}`,
       `País según Cloudflare: ${request.cf?.country || "-"}`,
       "",
-      "El visitante aceptó ser contactado con estos datos.",
+      form.consent,
     ].join("\r\n");
 
-    const from = env.FROM_ADDRESS;
-    const to = env.TO_ADDRESS;
+    const from = form.from(env);
+    const to = form.to(env);
     const raw = [
       `From: ${encodeHeader("Menezes.PRO web")} <${from}>`,
       `To: <${to}>`,
       `Reply-To: <${d.email}>`,
-      `Subject: ${encodeHeader("Nuevo visitante: " + d.name)}`,
+      `Subject: ${encodeHeader(form.subject(d))}`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@menezes.pro>`,
       "MIME-Version: 1.0",

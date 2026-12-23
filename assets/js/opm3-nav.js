@@ -19,7 +19,13 @@
           pick: "Choose a cell to see its questions, or use the filters above.", areaByGroup: "area by process group", total: "Total", process: "Process", remove: "Remove this filter",
           only5: "PMBOK® 5 only", en: "Organizational enablers", enLead: "Conditions of structure, culture, technology and people that support the three domains.", bp: "Good practice no.",
           ev: { start: "Do your own self-assessment", go: "Continue your self-assessment", browse: "Back to browsing", results: "See results", back: "Keep answering", csv: "Download for Excel", wipe: "Delete my answers", sure: "Delete everything?",
-                lead: "For each question, mark the option that best describes your organization. To undo an answer, click it again.", priv: "Your answers are saved only in this browser. They are not sent to menezes.PRO.",
+                lead: "For each question, mark the option that best describes your organization. To undo an answer, click it again.", pdf: "Download PDF", form: { title: "Your organization's details", lead: "The PDF is created on your device with your results and your answers for the current selection. Only the details in this form are sent to menezes.PRO; your answers and scores are not.",
+                  f: { company: "Company", address: "Address", city: "City", country: "Country", name: "Your name", role: "Position", email: "Email", phone: "Phone" }, req: "Fields marked with * are required.",
+                  agree: "I agree that menezes.PRO may receive these details and contact me about this self-assessment. *", go: "Send and download PDF", busy: "Preparing the PDF…", ok: "Done: the PDF has been downloaded and we have received your details. Thank you.",
+                  noMail: "The PDF has been downloaded, but your details could not be sent. If you want us to contact you, write to us from the contact page.", fail: "The PDF could not be created. Please try again.", missing: "Fill in the required fields and tick the consent box.", close: "Cancel" },
+                rep: { title: "OPM3® self-assessment", by: "Prepared for", date: "Date", scope: "Scope", all: "All domains", contact: "Contact", answers: "Answers", top: "The 15 lowest-scoring gaps. The complete answers follow.", page: "Page",
+                  note: "Self-assessment completed by the organization itself with the menezes.PRO tool. It is a guide only: it is not an official PMI assessment or a certification, and menezes.PRO has not verified the answers. OPM3 and PMI are registered marks of the Project Management Institute, Inc." },
+                priv: "Your answers are saved only in this browser. They are not sent to menezes.PRO.",
                 pick: "Choose an area to start; you don't have to answer everything. Each cell shows how many questions you have answered.",
                 opts: ["Not in place", "Partly in place", "In place, not always followed", "In place and always followed"], done: "answered", of: "of", pts: "points",
                 res: "Your results", none: "There are no answers yet for this selection.", part: "The result covers only the questions answered, so it will change as you answer more.", possible: "of the possible points",
@@ -40,7 +46,13 @@
           pick: "Elija una celda para ver sus preguntas o use los filtros de arriba.", areaByGroup: "área por grupo de procesos", total: "Total", process: "Proceso", remove: "Quitar este filtro",
           only5: "Solo en PMBOK® 5", en: "Habilitadores organizacionales", enLead: "Condiciones de estructura, cultura, tecnología y personas que sostienen los tres dominios.", bp: "Buena práctica n.º",
           ev: { start: "Haga su propia autoevaluación", go: "Continuar su autoevaluación", browse: "Volver a la consulta", results: "Ver resultados", back: "Seguir respondiendo", csv: "Descargar para Excel", wipe: "Borrar mis respuestas", sure: "¿Borrar todo?",
-                lead: "En cada pregunta, marque la opción que mejor describe a su organización. Para quitar una respuesta, vuelva a pulsarla.", priv: "Sus respuestas se guardan solo en este navegador. No se envían a menezes.PRO.",
+                lead: "En cada pregunta, marque la opción que mejor describe a su organización. Para quitar una respuesta, vuelva a pulsarla.", pdf: "Descargar PDF", form: { title: "Datos de su organización", lead: "El PDF se crea en su equipo con los resultados y las respuestas de la selección actual. A menezes.PRO solo se envían los datos de este formulario, no sus respuestas ni sus puntajes.",
+                  f: { company: "Empresa", address: "Dirección", city: "Ciudad", country: "País", name: "Su nombre", role: "Cargo", email: "Correo electrónico", phone: "Teléfono" }, req: "Los campos con * son obligatorios.",
+                  agree: "Acepto que menezes.PRO reciba estos datos y me contacte sobre esta autoevaluación. *", go: "Enviar y descargar PDF", busy: "Preparando el PDF…", ok: "Listo: el PDF se descargó y recibimos sus datos. Gracias.",
+                  noMail: "El PDF se descargó, pero no se pudieron enviar sus datos. Si quiere que lo contactemos, escríbanos desde la página de contacto.", fail: "No se pudo crear el PDF. Inténtelo de nuevo.", missing: "Complete los campos obligatorios y marque la casilla de consentimiento.", close: "Cancelar" },
+                rep: { title: "Autoevaluación OPM3®", by: "Preparada para", date: "Fecha", scope: "Alcance", all: "Todos los dominios", contact: "Contacto", answers: "Respuestas", top: "Las 15 brechas de menor puntaje. Más abajo están todas las respuestas.", page: "Página",
+                  note: "Autoevaluación realizada por la propia organización con la herramienta de menezes.PRO. Es orientativa: no es una evaluación oficial del PMI ni una certificación, y menezes.PRO no ha verificado las respuestas. OPM3 y PMI son marcas registradas del Project Management Institute, Inc." },
+                priv: "Sus respuestas se guardan solo en este navegador. No se envían a menezes.PRO.",
                 pick: "Elija un área para empezar; no hace falta responder todo. Cada celda muestra cuántas preguntas ha respondido.",
                 opts: ["No existe", "Existe en parte", "Existe, no siempre se cumple", "Existe y siempre se cumple"], done: "respondidas", of: "de", pts: "puntos",
                 res: "Sus resultados", none: "Todavía no hay respuestas en esta selección.", part: "El resultado cubre solo las preguntas respondidas, así que cambiará a medida que responda más.", possible: "de los puntos posibles",
@@ -61,7 +73,13 @@
           pick: "Escolha uma célula para ver suas perguntas ou use os filtros acima.", areaByGroup: "área por grupo de processos", total: "Total", process: "Processo", remove: "Remover este filtro",
           only5: "Somente no PMBOK® 5", en: "Habilitadores organizacionais", enLead: "Condições de estrutura, cultura, tecnologia e pessoas que sustentam os três domínios.", bp: "Boa prática n.º",
           ev: { start: "Faça sua própria autoavaliação", go: "Continuar sua autoavaliação", browse: "Voltar à consulta", results: "Ver resultados", back: "Continuar respondendo", csv: "Baixar para Excel", wipe: "Apagar minhas respostas", sure: "Apagar tudo?",
-                lead: "Em cada pergunta, marque a opção que melhor descreve sua organização. Para remover uma resposta, clique nela de novo.", priv: "Suas respostas ficam salvas somente neste navegador. Não são enviadas à menezes.PRO.",
+                lead: "Em cada pergunta, marque a opção que melhor descreve sua organização. Para remover uma resposta, clique nela de novo.", pdf: "Baixar PDF", form: { title: "Dados da sua organização", lead: "O PDF é criado no seu computador com os resultados e as respostas da seleção atual. Somente os dados deste formulário são enviados à menezes.PRO, não suas respostas nem suas pontuações.",
+                  f: { company: "Empresa", address: "Endereço", city: "Cidade", country: "País", name: "Seu nome", role: "Cargo", email: "E-mail", phone: "Telefone" }, req: "Os campos com * são obrigatórios.",
+                  agree: "Concordo que a menezes.PRO receba estes dados e entre em contato comigo sobre esta autoavaliação. *", go: "Enviar e baixar PDF", busy: "Preparando o PDF…", ok: "Pronto: o PDF foi baixado e recebemos seus dados. Obrigado.",
+                  noMail: "O PDF foi baixado, mas não foi possível enviar seus dados. Se quiser que entremos em contato, escreva pela página de contato.", fail: "Não foi possível criar o PDF. Tente de novo.", missing: "Preencha os campos obrigatórios e marque a caixa de consentimento.", close: "Cancelar" },
+                rep: { title: "Autoavaliação OPM3®", by: "Preparada para", date: "Data", scope: "Escopo", all: "Todos os domínios", contact: "Contato", answers: "Respostas", top: "As 15 lacunas de menor pontuação. Mais abaixo estão todas as respostas.", page: "Página",
+                  note: "Autoavaliação feita pela própria organização com a ferramenta da menezes.PRO. É orientativa: não é uma avaliação oficial do PMI nem uma certificação, e a menezes.PRO não verificou as respostas. OPM3 e PMI são marcas registradas do Project Management Institute, Inc." },
+                priv: "Suas respostas ficam salvas somente neste navegador. Não são enviadas à menezes.PRO.",
                 pick: "Escolha uma área para começar; não é preciso responder tudo. Cada célula mostra quantas perguntas você respondeu.",
                 opts: ["Não existe", "Existe em parte", "Existe, nem sempre se cumpre", "Existe e sempre se cumpre"], done: "respondidas", of: "de", pts: "pontos",
                 res: "Seus resultados", none: "Ainda não há respostas nesta seleção.", part: "O resultado cobre somente as perguntas respondidas, por isso mudará à medida que você responder mais.", possible: "dos pontos possíveis",
@@ -190,8 +208,8 @@
     if (!st.m) return '<p class="o3q-start"><a class="o3q-btn" href="' + to(st, "1") + '">' + (any ? E.go : E.start) + "</a></p>";
     return (st.m === "1" ? '<p class="p7-p o3q-lead">' + E.lead + " " + E.priv + "</p>" : "") +
       '<div class="o3q-tools"><div class="o3q-prog" data-o3-progress>' + progress() + '</div><div class="o3q-acts">' +
-      (st.m === "1" ? '<a class="o3q-btn" href="' + to(st, "r") + '">' + E.results + "</a>" : '<a class="o3q-btn" href="' + to(st, "1") + '">' + E.back + "</a>" +
-        (any ? '<button type="button" class="o3q-btn o3q-btn--ghost" data-o3-csv>' + E.csv + '</button><button type="button" class="o3q-btn o3q-btn--ghost" data-o3-wipe>' + E.wipe + "</button>" : "")) +
+      (st.m === "1" ? '<a class="o3q-btn" href="' + to(st, "r") + '">' + E.results + "</a>" : '<a class="o3q-btn' + (any ? ' o3q-btn--ghost' : '') + '" href="' + to(st, "1") + '">' + E.back + "</a>" +
+        (any ? '<button type="button" class="o3q-btn" data-o3-pdf aria-expanded="false">' + E.pdf + '</button><button type="button" class="o3q-btn o3q-btn--ghost" data-o3-csv>' + E.csv + '</button><button type="button" class="o3q-btn o3q-btn--ghost" data-o3-wipe>' + E.wipe + "</button>" : "")) +
       '<a class="o3q-btn o3q-btn--ghost" href="' + to(st, "") + '">' + E.browse + "</a></div></div>";
   }
 
@@ -205,9 +223,26 @@
     return t.done ? t.pts + " / " + t.max + " " + T.ev.pts : "";
   }
 
+  /* Grupos de barras con lo respondido: [título, [{ n nombre, f filtro, t recuento }]]; los usan la página y el PDF */
+  function breakdown(xs) {
+    var E = T.ev, doms = DOMS.slice().reverse();
+    return [
+      [E.byDom, doms.map(function (d) { return [nm(O.domains[d]), { d: d }, function (x) { return x.proc && x.d === d; }]; }).concat([[T.en, { c: "all" }, function (x) { return x.en; }]])],
+      [E.byStage, T.stages.map(function (s, i) { return [s, { s: String(i) }, function (x) { return x.s === i; }]; })],
+      [E.byArea, [].concat.apply([], doms.map(function (d) { return areaKeys(d).map(function (a) { return [areaName(a), { d: d, a: a }, function (x) { return x.a === a; }]; }); }))],
+      [E.byCat, O.cats.map(function (c, i) { return [nm(c), { c: "c" + i }, function (x) { return x.en && x.en.c === i; }]; })]
+    ].map(function (b) {
+      return [b[0], b[1].map(function (o) { return { n: o[0], f: o[1], t: tally(xs.filter(o[2])) }; }).filter(function (o) { return o.t.done; })];
+    }).filter(function (b) { return b[1].length; });
+  }
+  function gapsOf(xs) {
+    return xs.filter(function (x) { return has(x) && ans[x.id] < 3; }).map(function (x, i) { return { x: x, i: i }; }).sort(function (p, q) {
+      return ans[p.x.id] - ans[q.x.id] || (p.x.s || 0) - (q.x.s || 0) || p.i - q.i;
+    }).map(function (o) { return o.x; });
+  }
+  function where(x) { return x.proc ? nm(O.domains[x.d]) + " · " + areaName(x.a) + " · " + T.stages[x.s] : T.en + " · " + nm(O.cats[x.en.c]); }
+
   function bars(title, rows) {
-    rows = rows.map(function (o) { return { n: o[0], f: o[1], t: tally(o[2]) }; }).filter(function (o) { return o.t.done; });
-    if (!rows.length) return "";
     return '<section class="pn-section"><h3>' + title + '</h3><ul class="o3q-bars">' + rows.map(function (o) {
       return '<li><a href="' + to(o.f, "1") + '">' + esc(o.n) + '</a><span class="o3q-track" aria-hidden="true"><i style="width:' + o.t.pct + '%"></i></span><span class="o3q-val"><strong>' + o.t.pct + " %</strong><small>" + o.t.done + " " + T.ev.of + " " + o.t.n + " " + T.ev.done + "</small></span></li>";
     }).join("") + "</ul></section>";
@@ -216,23 +251,78 @@
     var E = T.ev, xs = match(st), t = tally(xs), h = '<h3 class="o3q-area">' + E.res + "</h3>";
     if (!t.done) return h + '<p class="pn-meta">' + E.none + "</p>";
     h += '<p class="o3q-big"><strong>' + t.pct + " %</strong> " + E.possible + " <small>" + t.pts + " / " + t.max + " " + E.pts + "</small></p>" + (t.done < t.n ? '<p class="p7-p">' + E.part + "</p>" : "") + '<p class="pn-note o3q-how">' + E.how + "</p>";
-    var doms = DOMS.slice().reverse();
-    h += bars(E.byDom, doms.map(function (d) { return [nm(O.domains[d]), { d: d }, xs.filter(function (x) { return x.proc && x.d === d; })]; })
-      .concat([[T.en, { c: "all" }, xs.filter(function (x) { return x.en; })]]));
-    h += bars(E.byStage, T.stages.map(function (s, i) { return [s, { s: String(i) }, xs.filter(function (x) { return x.s === i; })]; }));
-    h += bars(E.byArea, [].concat.apply([], doms.map(function (d) { return areaKeys(d).map(function (a) { return [areaName(a), { d: d, a: a }, xs.filter(function (x) { return x.a === a; })]; }); })));
-    h += bars(E.byCat, O.cats.map(function (c, i) { return [nm(c), { c: "c" + i }, xs.filter(function (x) { return x.en && x.en.c === i; })]; }));
-    var gaps = xs.filter(function (x) { return has(x) && ans[x.id] < 3; }).map(function (x, i) { return { x: x, i: i }; }).sort(function (p, q) {
-      return ans[p.x.id] - ans[q.x.id] || (p.x.s || 0) - (q.x.s || 0) || p.i - q.i;
-    });
-    var line = function (g) {
-      var x = g.x, v = ans[x.id];
-      return '<li><span class="o3q-tag">' + v + " · " + E.opts[v] + '</span><span class="o3q-t">' + esc(x.t) + "<small>" + esc(x.proc ? nm(O.domains[x.d]) + " · " + areaName(x.a) + " · " + T.stages[x.s] : T.en + " · " + nm(O.cats[x.en.c])) + '</small></span><span class="o3q-id" title="' + T.bp + " " + x.id + '">' + x.id + "</span></li>";
+    h += breakdown(xs).map(function (b) { return bars(b[0], b[1]); }).join("");
+    var gaps = gapsOf(xs), line = function (x) {
+      var v = ans[x.id];
+      return '<li><span class="o3q-tag">' + v + " · " + E.opts[v] + '</span><span class="o3q-t">' + esc(x.t) + "<small>" + esc(where(x)) + '</small></span><span class="o3q-id" title="' + T.bp + " " + x.id + '">' + x.id + "</span></li>";
     };
     h += '<section class="pn-section"><h3>' + E.gaps + (gaps.length ? " (" + gaps.length + ")" : "") + '</h3><p class="pn-meta">' + (gaps.length ? E.gapLead : E.noGaps) + "</p>";
     if (gaps.length) h += '<ol class="o3q-list o3q-gaps">' + gaps.slice(0, 15).map(line).join("") + "</ol>";
     if (gaps.length > 15) h += '<details class="pn-flow"><summary>' + E.more + " (" + (gaps.length - 15) + ')</summary><ol class="o3q-list o3q-gaps">' + gaps.slice(15).map(line).join("") + "</ol></details>";
     return h + "</section>";
+  }
+
+  /* ---------- PDF: datos de la empresa, envío y descarga ---------- */
+  var ENDPOINT = "/api/opm3";
+  var FIELDS = [["company", 1, "organization"], ["address", 1, "street-address"], ["city", 0, "address-level2"], ["country", 1, "country-name"], ["name", 1, "name"], ["role", 0, "organization-title"], ["email", 1, "email"], ["phone", 0, "tel"]];
+  function form() {
+    var F = T.ev.form;
+    return '<form class="o3q-form" data-o3-form novalidate><h3>' + F.title + '</h3><p class="p7-p">' + F.lead + '</p><div class="o3q-fields">' + FIELDS.map(function (f) {
+      return "<label><span>" + F.f[f[0]] + (f[1] ? " *" : "") + '</span><input class="pn-search" name="' + f[0] + '" type="' + ({ email: "email", phone: "tel" }[f[0]] || "text") + '" maxlength="' + (f[0] === "address" ? 200 : 120) + '" autocomplete="' + f[2] + '"' + (f[1] ? " required" : "") + "></label>";
+    }).join("") + '</div><input class="o3q-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<label class="o3q-agree"><input type="checkbox" name="consent" required><span>' + F.agree + '</span></label><div class="o3q-acts"><button type="submit" class="o3q-btn">' + F.go +
+      '</button><button type="button" class="o3q-btn o3q-btn--ghost" data-o3-pdf-close>' + F.close + '</button></div><p class="o3q-msg" role="status">' + F.req + "</p></form>";
+  }
+  function script(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = src; s.onload = ok;
+      s.onerror = function () { s.remove(); fail(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function pdfReady() {
+    return (window.jspdf ? Promise.resolve() : script("/assets/vendor/jspdf/jspdf-4.2.1.umd.min.js")).then(function () { return window.OPM3PDF ? null : script("/assets/js/opm3-pdf.js"); });
+  }
+  /* Qué abarca el informe, en palabras, según los filtros */
+  function scope() {
+    var p = st.p && D.procs.filter(function (o) { return o.id === +st.p; })[0];
+    return [st.d && nm(O.domains[st.d]), st.a && areaName(st.a), st.g && groupName(st.g), st.s && T.stages[+st.s],
+      st.c && (st.c === "all" ? T.en : nm((st.c[0] === "v" ? O.divs : O.cats)[st.c.slice(1)])), p && p.n + " " + nm(p.name), st.q && "“" + st.q + "”"].filter(Boolean).join(" · ") || T.ev.rep.all;
+  }
+  function model(company) {
+    var xs = match(st), E = T.ev, groups = [];
+    xs.filter(has).forEach(function (x) {
+      var k = x.proc ? nm(O.domains[x.d]) + " · " + areaName(x.a) : T.en + " · " + nm(O.cats[x.en.c]), sub = x.proc ? (x.proc.ref ? x.proc.ref + " " : "") + x.proc.n : "";
+      var g = groups[groups.length - 1];
+      if (!g || g.k !== k || g.sub !== sub) groups.push(g = { k: k, sub: sub, rows: [] });
+      g.rows.push({ id: x.id, tag: x.proc ? T.stages[x.s] : nm(O.divs[x.en.v]), t: x.t, v: ans[x.id], o: E.opts[ans[x.id]] });
+    });
+    return { lang: L, company: company, labels: E, scope: scope(), total: tally(xs), bars: breakdown(xs), gapCount: gapsOf(xs).length,
+             gaps: gapsOf(xs).slice(0, 15).map(function (x) { return { id: x.id, tag: ans[x.id] + " · " + E.opts[ans[x.id]], t: x.t, w: where(x) }; }), groups: groups };
+  }
+  function onSubmit(root, e) {
+    var fm = e.target;
+    if (!fm.hasAttribute("data-o3-form")) return;
+    e.preventDefault();
+    var F = T.ev.form, msg = fm.querySelector(".o3q-msg"), btn = fm.querySelector('[type="submit"]'), data = {}, sent;
+    FIELDS.forEach(function (f) { data[f[0]] = fm.elements[f[0]].value.trim(); });
+    var missing = FIELDS.filter(function (f) { return f[1] && !data[f[0]]; })[0];
+    if (missing || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !fm.elements.consent.checked) {
+      msg.textContent = F.missing;
+      fm.elements[missing ? missing[0] : fm.elements.consent.checked ? "email" : "consent"].focus();
+      return;
+    }
+    load();
+    if (!tally(match(st)).done) { msg.textContent = T.ev.none; return; }
+    btn.disabled = true; msg.textContent = F.busy;
+    /* Primero el PDF: si no se puede crear, no se envía nada */
+    pdfReady().then(function () { return window.OPM3PDF(model(data)); }).then(function (save) {
+      var body = { website: fm.elements.website.value, consent: true, lang: L, page: location.pathname };
+      FIELDS.forEach(function (f) { body[f[0]] = data[f[0]]; });
+      return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.ok ? r.json() : { ok: false }; }).catch(function () { return { ok: false }; })
+        .then(function (r) { sent = r.ok; save(T.ev.file + ".pdf"); msg.textContent = sent ? F.ok : F.noMail; });
+    }).catch(function (err) { console.error(err); msg.textContent = F.fail; }).then(function () { btn.disabled = false; });
   }
 
   /* Todas las preguntas filtradas, con o sin respuesta; separador ";" en ES/PT, que es el que espera Excel */
@@ -328,7 +418,7 @@
 
   function view(ed, str, data) {
     ED = ed; D = data[ed]; questions(data); load(); st = parse(str);
-    return "<h2>" + T.title + '</h2><p class="pn-meta">' + T.lead + '</p><div data-o3-tools' + (st.m === "1" ? ' class="o3q-stick"' : "") + ">" + tools() + '</div><div class="o3q-filters"><div class="o3q-selects" data-o3-selects>' + selects() +
+    return "<h2>" + T.title + '</h2><p class="pn-meta">' + T.lead + '</p><div data-o3-tools' + (st.m === "1" ? ' class="o3q-stick"' : "") + ">" + tools() + '</div><div data-o3-pdfbox></div><div class="o3q-filters"><div class="o3q-selects" data-o3-selects>' + selects() +
       '</div><input class="pn-search" type="search" data-o3="q" value="' + esc(st.q || "") + '" placeholder="' + T.search + '" aria-label="' + T.search + '"></div>' +
       '<div data-o3-results>' + results() + '</div><p class="pn-note">' + T.note + "</p>";
   }
@@ -356,11 +446,18 @@
       var box = el.closest(".o3q-block").querySelector("[data-o3-score]");
       if (box) box.textContent = procScore(O.procs.filter(function (o) { return o.q[0] === +box.getAttribute("data-o3-score"); })[0]);
     } else if (el.hasAttribute("data-o3-csv")) csv();
+    else if (el.hasAttribute("data-o3-pdf") || el.hasAttribute("data-o3-pdf-close")) {
+      var pb = root.querySelector("[data-o3-pdfbox]"), open = !pb.firstChild, b = root.querySelector("[data-o3-pdf]");
+      pb.innerHTML = open ? form() : "";
+      if (b) b.setAttribute("aria-expanded", String(open));
+      if (open) pb.querySelector("input").focus(); else if (b) b.focus();
+    }
     else if (el.hasAttribute("data-o3-wipe")) {
       if (el.getAttribute("data-o3-wipe") !== "sure") { el.setAttribute("data-o3-wipe", "sure"); el.textContent = T.ev.sure; return; }
       ans = {}; save();
       root.querySelector("[data-o3-tools]").innerHTML = tools();
       root.querySelector("[data-o3-results]").innerHTML = results();
+      root.querySelector("[data-o3-pdfbox]").innerHTML = "";
       root.querySelector("[data-o3-tools] a").focus();
     }
   }
@@ -371,5 +468,5 @@
     return '<p class="o3q-ctx"><a class="pn-cta" href="' + hash(ed, f) + '">' + T.ctx[kind] + "</a></p>";
   }
 
-  window.OPM3NAV = { label: T.title, ready: ready, view: view, onInput: onInput, onClick: onClick, ctx: ctx };
+  window.OPM3NAV = { label: T.title, ready: ready, view: view, onInput: onInput, onClick: onClick, onSubmit: onSubmit, ctx: ctx };
 })();
