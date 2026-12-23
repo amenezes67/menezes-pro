@@ -106,7 +106,8 @@
     form.appendChild(field("phone", t.phone, "tel", false, "tel"));
     form.appendChild(field("profession", t.profession, "text", false, "organization-title"));
     form.appendChild(field("industry", t.industry, "text", false));
-    var hp = el("input", { name: "website", type: "text", tabindex: "-1", autocomplete: "off", "class": "mp-hp", "aria-hidden": "true" });
+    // Trampa para robots: una casilla no visible, porque el autocompletado sí llena los campos de texto ocultos.
+    var hp = el("input", { name: "mp_check", type: "checkbox", tabindex: "-1", hidden: "" });
     form.appendChild(hp);
     var agreeWrap = el("label", { "class": "mp-agree" });
     var agree = el("input", { type: "checkbox", name: "agree" });
@@ -130,11 +131,12 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var data = {};
-      ["name", "email", "country", "phone", "profession", "industry", "website"].forEach(function (k) {
+      ["name", "email", "country", "phone", "profession", "industry"].forEach(function (k) {
         data[k] = (form.elements[k].value || "").trim();
       });
       var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
       if (!data.name || !okEmail || !agree.checked) { msg.textContent = t.required; return; }
+      data.trap = hp.checked;
       data.lang = lang;
       data.page = location.pathname;
       send.disabled = true; send.textContent = t.sending; msg.textContent = "";

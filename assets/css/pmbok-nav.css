@@ -289,7 +289,6 @@ details.pn-flow li { border: 0; padding: 3px 0; font-size: .88rem; }
 .o3q-done:focus { outline: none; }
 .pn-view .o3q-done h3 { font-size: 1.4rem; }
 .o3q-done .o3q-acts { margin-top: 18px; }
-.o3q-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .pn-view .o3q-btn[disabled] { opacity: .6; cursor: default; }
 .o3q-ctx { margin: -10px 0 26px; }
 .pn-view .o3q-ctx a { color: var(--accent, #c6a76a); }

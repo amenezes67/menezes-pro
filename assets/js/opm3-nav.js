@@ -276,11 +276,12 @@
   /* ---------- PDF: datos de la empresa, envío y descarga ---------- */
   var ENDPOINT = "/api/opm3";
   var FIELDS = [["company", 1, "organization"], ["address", 1, "street-address"], ["city", 0, "address-level2"], ["country", 1, "country-name"], ["name", 1, "name"], ["role", 0, "organization-title"], ["email", 1, "email"], ["phone", 0, "tel"]];
+  /* La trampa para robots (o3_check) es una casilla no visible: el autocompletado solo llena campos de texto */
   function form() {
     var F = T.ev.form;
     return '<form class="o3q-form" data-o3-form novalidate><h3>' + F.title + '</h3><p class="p7-p">' + F.lead + '</p><div class="o3q-fields">' + FIELDS.map(function (f) {
       return "<label><span>" + F.f[f[0]] + (f[1] ? " *" : "") + '</span><input class="pn-search" name="' + f[0] + '" type="' + ({ email: "email", phone: "tel" }[f[0]] || "text") + '" maxlength="' + (f[0] === "address" ? 200 : 120) + '" autocomplete="' + f[2] + '"' + (f[1] ? " required" : "") + "></label>";
-    }).join("") + '</div><input class="o3q-hp" name="o3_check" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    }).join("") + '</div><input type="checkbox" name="o3_check" tabindex="-1" hidden>' +
       '<label class="o3q-agree"><input type="checkbox" name="consent" required><span>' + F.agree + '</span></label><fieldset class="o3q-ask"><legend>' + F.ask + '</legend><span class="o3q-opts">' +
       [["yes", F.yes], ["no", F.no]].map(function (o) { return '<label><input type="radio" name="contact" value="' + o[0] + '" required>' + o[1] + "</label>"; }).join("") + '</span></fieldset><div class="o3q-acts"><button type="submit" class="o3q-btn">' + F.go +
       '</button><button type="button" class="o3q-btn o3q-btn--ghost" data-o3-pdf-close>' + F.close + '</button></div><p class="o3q-msg" role="status">' + F.req + "</p></form>";
@@ -347,7 +348,7 @@
     /* Primero el PDF: si no se puede crear, no se envía nada. El envío puede tardar varios segundos;
        keepalive evita que se corte si la persona cierra la página al recibir el archivo. */
     pdfReady().then(function () { return window.OPM3PDF(model(data)); }).then(function (save) {
-      var body = { trap: fm.elements.o3_check.value, consent: true, contact: fm.elements.contact.value, score: summary(), lang: L, page: location.pathname };
+      var body = { trap: fm.elements.o3_check.checked, consent: true, contact: fm.elements.contact.value, score: summary(), lang: L, page: location.pathname };
       FIELDS.forEach(function (f) { body[f[0]] = data[f[0]]; });
       save(T.ev.file + ".pdf");
       btn.textContent = msg.textContent = F.sending;
