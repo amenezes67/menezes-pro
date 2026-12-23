@@ -1,4 +1,4 @@
-# Worker que recibe la encuesta de primera visita y la envía por correo.
+# Worker que recibe la encuesta de primera visita y el formulario del PDF de OPM3, y los envía por correo.
 # Requiere Email Routing activo en menezes.pro y que TO_ADDRESS sea una dirección de destino verificada.
 name = "menezes-visita"
 main = "src/index.js"
@@ -6,7 +6,9 @@ compatibility_date = "2026-12-01"
 
 routes = [
   { pattern = "menezes.pro/api/visita", zone_name = "menezes.pro" },
-  { pattern = "www.menezes.pro/api/visita", zone_name = "menezes.pro" }
+  { pattern = "www.menezes.pro/api/visita", zone_name = "menezes.pro" },
+  { pattern = "menezes.pro/api/opm3", zone_name = "menezes.pro" },
+  { pattern = "www.menezes.pro/api/opm3", zone_name = "menezes.pro" }
 ]
 
 # Sin destino fijo: Cloudflare solo deja enviar a direcciones verificadas en Email Routing.
@@ -16,4 +18,6 @@ name = "EMAIL"
 
 [vars]
 FROM_ADDRESS = "web@menezes.pro"
+# Remitente de los avisos de la autoevaluación OPM3. Llegan a TO_ADDRESS, o al secreto OPM3_TO_ADDRESS si existe.
+OPM3_ADDRESS = "opm3_selfassessment@menezes.pro"
 ALLOWED_ORIGINS = "https://menezes.pro,https://www.menezes.pro"
