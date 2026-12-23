@@ -37,6 +37,7 @@
   var EDS = { pmbok5: "PMBOK® 5", pmbok6: "PMBOK® 6", pmbok7: "PMBOK® 7", pmbok8: "PMBOK® 8", guia: { en: "Process Groups: Practice Guide", es: "Grupos de Procesos: Guía Práctica", pt: "Grupos de Processos: Guia Prático" }[L] };
   var MODS = { pmbok7: "PMBOK7", pmbok8: "PMBOK8" };
   function mod(ed) { return MODS[ed] ? window[MODS[ed]] : null; }
+  var O3 = window.OPM3NAV || null;
   var view = root.querySelector("[data-view]");
   var DATA = null, idx = {};
 
@@ -63,7 +64,8 @@
   function bar(ed, tab) {
     var tabs = mod(ed) ? mod(ed).tabs : [["mapa", T.map], ["grupos", T.groups], ["areas", T.areas], ["procesos", T.procs], ["ittos", T.ittos]];
     if (ed === "guia") tabs.push(["depara", T.depara]);
-    var p7tab = !!MODS[ed] || ["mapa", "grupos", "areas", "procesos", "ittos"].indexOf(tab) < 0;
+    if (O3 && !MODS[ed]) tabs.push(["opm3", O3.label]);
+    var p7tab = !!MODS[ed] || ["mapa", "grupos", "areas", "procesos", "ittos", "opm3"].indexOf(tab) < 0;
     var h = '<div class="pn-bar"><nav class="pn-ed" aria-label="' + T.ed + '">';
     Object.keys(EDS).forEach(function (e) { h += '<a href="#/' + e + "/" + ((tab === "depara" && e !== "guia") || !!MODS[e] !== !!MODS[ed] || (p7tab && e !== ed) ? "mapa" : tab) + '"' + (e === ed ? ' aria-current="true"' : "") + ">" + EDS[e] + "</a>"; });
     h += '</nav><nav class="pn-tabs" aria-label="' + T.ed + '">';
@@ -124,7 +126,7 @@
 
   function vGroup(ed, g) {
     var D = DATA[ed]; if (!D.groups[g]) return null;
-    var h = "<h2>" + esc(nm(D.groups[g])) + '</h2><p class="pn-meta">' + T.group + " · " + EDS[ed] + '</p><div class="pn-cols">';
+    var h = "<h2>" + esc(nm(D.groups[g])) + '</h2><p class="pn-meta">' + T.group + " · " + EDS[ed] + "</p>" + (O3 ? O3.ctx(ed, "group", g) : "") + '<div class="pn-cols">';
     Object.keys(D.areas).sort(function (a, b) { return a - b; }).forEach(function (a) {
       var ps = D.procs.filter(function (p) { return p.a == a && p.g == g; });
       if (!ps.length) return;
@@ -135,7 +137,7 @@
 
   function vArea(ed, a) {
     var D = DATA[ed]; if (!D.areas[a]) return null;
-    var h = '<h2><span class="pn-ref">' + a + "</span>" + esc(nm(D.areas[a])) + '</h2><p class="pn-meta">' + T.area + " · " + EDS[ed] + '</p><div class="pn-cols">';
+    var h = '<h2><span class="pn-ref">' + a + "</span>" + esc(nm(D.areas[a])) + '</h2><p class="pn-meta">' + T.area + " · " + EDS[ed] + "</p>" + (O3 ? O3.ctx(ed, "area", a) : "") + '<div class="pn-cols">';
     [1, 2, 3, 4, 5].forEach(function (g) {
       var ps = D.procs.filter(function (p) { return p.a == a && p.g == g; });
       h += '<div class="pn-col"><h3>' + link(ed, "grupo", g, esc(nm(D.groups[g]))) + "</h3>" +
@@ -165,7 +167,7 @@
     var h = '<h2><span class="pn-ref">' + p.n + "</span>" + esc(nm(p.name)) + '</h2><p class="pn-meta">' + EDS[ed] + "</p>" +
       '<ul class="pn-tags"><li><b>' + T.group + "</b>" + link(ed, "grupo", p.g, esc(nm(D.groups[p.g]))) + "</li><li><b>" + T.area + "</b>" + link(ed, "area", p.a, esc(nm(D.areas[p.a]))) + "</li>" +
       (p.n6 ? "<li><b>" + T.from6 + "</b>" + link("pmbok6", "proceso", p.id, p.n6 + " → " + T.guideRefShort + " " + p.n) + "</li>" : "") + "</ul>" +
-      '<div class="pn-cols pn-ito">';
+      (O3 ? O3.ctx(ed, "proc", p.id) : "") + '<div class="pn-cols pn-ito">';
     [["i", T.inputs], ["t", T.tools], ["o", T.outputs]].forEach(function (col) {
       var items = p[col[0]].map(function (iid) {
         var u = X.use[iid], extra = "";
@@ -202,11 +204,12 @@
     return h;
   }
 
-  var TAB_OF = { mapa: "mapa", grupos: "grupos", grupo: "grupos", areas: "areas", area: "areas", procesos: "procesos", proceso: "procesos", ittos: "ittos", itto: "ittos", depara: "depara" };
+  var TAB_OF = { mapa: "mapa", grupos: "grupos", grupo: "grupos", areas: "areas", area: "areas", procesos: "procesos", proceso: "procesos", ittos: "ittos", itto: "ittos", depara: "depara", opm3: "opm3" };
   function render() {
     var parts = location.hash.replace(/^#\/?/, "").split("/");
     var ed = EDS[parts[0]] ? parts[0] : "pmbok6", kind = TAB_OF[parts[1]] ? parts[1] : "mapa", id = parts[2];
     if (MODS[ed]) return renderMod(ed, parts);
+    if (kind === "opm3" && O3) return renderOpm3(ed, parts);
     var body;
     switch (kind) {
       case "grupos": body = vGroups(ed); break;
@@ -235,7 +238,17 @@
     }).catch(function () { view.innerHTML = bar(ed, "mapa") + nf; });
   }
 
+  function renderOpm3(ed, parts) {
+    var at = location.hash;
+    O3.ready(root.getAttribute("data-opm3") || "/assets/data/opm3-nav.json").then(function () {
+      if (location.hash !== at) return;
+      view.innerHTML = bar(ed, "opm3") + O3.view(ed, parts[2], DATA);
+      scrollTop(parts);
+    }).catch(function () { view.innerHTML = bar(ed, "opm3") + '<p class="pn-meta">' + T.notFound + "</p>"; });
+  }
+
   view.addEventListener("input", function (e) {
+    if (e.target.hasAttribute("data-o3")) return O3.onInput(view, e.target);
     if (!e.target.hasAttribute("data-filter")) return;
     var q = e.target.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     Array.prototype.forEach.call(view.querySelectorAll("[data-row]"), function (r) {
