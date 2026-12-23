@@ -18,8 +18,9 @@ const FORMS = {
     required: ["company", "address", "country", "name"],
     needsConsent: true,
     title: "Nueva autoevaluación OPM3 descargada en menezes.pro",
-    subject: (d) => "Autoevaluación OPM3: " + d.company,
-    consent: "La persona aceptó que menezes.PRO reciba estos datos y la contacte.",
+    subject: (d, data) => (data.contact === "yes" ? "[Pide contacto] " : "") + "Autoevaluación OPM3: " + d.company,
+    consent: "La persona aceptó que menezes.PRO reciba y conserve estos datos y el resumen de su puntaje.",
+    extra: opm3Lines,
     from: (env) => env.OPM3_ADDRESS,
     to: (env) => env.OPM3_TO_ADDRESS || env.TO_ADDRESS,
   },
@@ -29,6 +30,33 @@ const LABELS = {
   profession: "Profesión", industry: "Industria", lang: "Idioma", page: "Página",
   company: "Empresa", address: "Dirección", city: "Ciudad", role: "Cargo",
 };
+
+// Puntaje de la autoevaluación: solo se aceptan números enteros dentro del rango posible (501 preguntas).
+function opm3Lines(data) {
+  const s = data.score || {};
+  const int = (v) => Math.min(1503, Math.max(0, Math.trunc(Number(v)) || 0));
+  const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 + " %" : "-");
+  const cover = (o) => `${pct(int(o?.done), int(o?.n))} (${int(o?.done)} de ${int(o?.n)} preguntas)`;
+  const score = (o) => (int(o?.done) ? `${pct(int(o.pts), 3 * int(o.done))} (${int(o.pts)} de ${3 * int(o.done)} puntos, ${int(o.done)} respondidas)` : "sin respuestas");
+  return [
+    `¿Desea contacto para una evaluación exhaustiva?: ${data.contact === "yes" ? "SÍ" : "No"}`,
+    "",
+    "AVANCE (preguntas respondidas sobre las posibles)",
+    `Portafolio: ${cover(s.cover?.f)}`,
+    `Programa: ${cover(s.cover?.g)}`,
+    `Proyecto: ${cover(s.cover?.y)}`,
+    "",
+    "PUNTAJE (puntos obtenidos sobre los posibles en lo respondido)",
+    `Alcance del informe: ${clean(s.scope, 300) || "-"}`,
+    `Total: ${score(s.total)}`,
+    `Portafolio: ${score(s.f)}`,
+    `Programa: ${score(s.g)}`,
+    `Proyecto: ${score(s.y)}`,
+    `Habilitadores organizacionales: ${score(s.en)}`,
+    ...["Estandarizar", "Medir", "Controlar", "Mejorar"].map((n, i) => `Etapa ${n}: ${score(s.stages?.[i])}`),
+    "",
+  ];
+}
 
 function json(body, status, origin) {
   const headers = { "Content-Type": "application/json; charset=utf-8" };
@@ -90,6 +118,7 @@ export default {
       form.title,
       "",
       ...form.fields.map((k) => `${LABELS[k]}: ${d[k] || "-"}`),
+      ...(form.extra ? form.extra(data) : []),
       `Fecha (UTC): ${when}`,
       `País según Cloudflare: ${request.cf?.country || "-"}`,
       "",
@@ -102,7 +131,7 @@ export default {
       `From: ${encodeHeader("Menezes.PRO web")} <${from}>`,
       `To: <${to}>`,
       `Reply-To: <${d.email}>`,
-      `Subject: ${encodeHeader(form.subject(d))}`,
+      `Subject: ${encodeHeader(form.subject(d, data))}`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@menezes.pro>`,
       "MIME-Version: 1.0",

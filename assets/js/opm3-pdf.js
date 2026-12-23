@@ -49,6 +49,18 @@
       if (m.total.done < m.total.n) para(E.part, 9.5, INK);
       para(E.how, 9, GREY);
 
+      /* Avance: tres columnas, una por dominio */
+      y += 4; room(30); para(E.cover, 11, DARK, true); para(E.coverLead, 8.5, GREY); y += 2;
+      var cw = (W - 2 * M - 16) / 3;
+      m.cover.forEach(function (c, i) {
+        var x = M + i * (cw + 8);
+        font(9.5, INK); doc.text(safe(c.n), x, y + 3.4); font(15, INK, true); doc.text(c.txt, x, y + 10);
+        doc.setFillColor(228, 226, 220); doc.rect(x, y + 12, cw, 2.4, "F");
+        if (c.pct) { doc.setFillColor(GOLD[0], GOLD[1], GOLD[2]); doc.rect(x, y + 12, cw * c.pct / 100, 2.4, "F"); }
+        font(8.5, GREY); doc.text(safe(c.done + " " + E.of + " " + c.all + " " + E.done), x, y + 18.4);
+      });
+      y += 20;
+
       m.bars.forEach(function (b) {
         y += 4; room(16); para(b[0], 11, DARK, true); y += 1.5;
         b[1].forEach(function (o) {
