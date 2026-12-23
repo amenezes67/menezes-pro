@@ -131,3 +131,16 @@ body.svc:has(.o3) .svc-trail { padding: 16px clamp(20px, 4vw, 56px) 0; }
   .o3-gap li + li::before { left: 50%; top: -18px; transform: translateX(-50%) rotate(135deg); }
 }
 .o3 .dcma-body em { white-space: nowrap; }
+
+/* Analogía con el ciclo de Deming */
+.o3-deming { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.o3-q { fill: #c6a76a; }
+.o3-ill svg .o3-qt { fill: #000; font-size: 18px; text-anchor: middle; }
+.o3-ill svg .o3-qt .b { font-weight: 700; font-size: 20px; }
+.o3-ill svg .o3-qm { font-size: 18px; font-weight: 600; text-anchor: middle; }
+.o3-deming dl { margin: 0; }
+.o3-deming dl > div { border-top: 1px solid var(--surface-border); padding: 14px 0; }
+.o3-deming dl > div:last-child { border-bottom: 1px solid var(--surface-border); }
+.o3-deming dt { color: var(--text-primary); font-weight: 600; margin-bottom: 4px; }
+.o3-deming dd { margin: 0; color: var(--text-secondary); font-size: .95rem; line-height: 1.5; }
+@media (max-width: 760px) { .o3-deming { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
