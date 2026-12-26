@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos PRINCE2 | Menezes.PRO</title>
+<meta name="description" content="Modelos de gerenciamento de projetos segundo PRINCE2, organizados por tema. Em breve em Word, PowerPoint e Excel, adaptados pela menezes.PRO.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://menezes.pro/pt/servicos/gestao-de-projetos/prince2/"><link rel="alternate" hreflang="en" href="https://menezes.pro/services/project-management/prince2/"><link rel="alternate" hreflang="es" href="https://menezes.pro/es/servicios/gestion-de-proyectos/prince2/"><link rel="alternate" hreflang="pt" href="https://menezes.pro/pt/servicos/gestao-de-projetos/prince2/"><link rel="alternate" hreflang="x-default" href="https://menezes.pro/services/project-management/prince2/">
+
+
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/servicios.css">
+<script src="/assets/js/servicios.js" defer></script>
+<link rel="stylesheet" href="/assets/css/visita.css">
+<script src="/assets/js/visita.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#000000">
+<style>
+.tpl { max-width: 1040px; }
+.tpl-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,340px); gap: 40px; align-items: center; }
+.tpl-hero-img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--surface-border); display: block; }
+@media (max-width: 760px) { .tpl-hero { grid-template-columns: 1fr; gap: 22px; } .tpl-hero-img { max-width: 420px; } }
+.tpl-langnote { color: var(--accent-light, #e3c88e); font-size: .92rem; margin: 10px 0 0; }
+.tpl-filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 28px 0 8px; padding: 16px 0; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); }
+.tpl-label { color: var(--text-muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.tpl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tpl-chip { background: transparent; color: var(--text-secondary); border: 1px solid var(--surface-border); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .88rem; cursor: pointer; }
+.tpl-chip:hover, .tpl-chip:focus-visible { border-color: var(--accent); color: var(--text-primary); outline: none; }
+.tpl-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
+.tpl-select { background: #101010; color: var(--text-primary); border: 1px solid var(--surface-border); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: .9rem; max-width: 100%; min-width: 280px; }
+.tpl-count { color: var(--text-muted); font-size: .85rem; margin: 10px 0 0; }
+.tpl-phase { margin: 38px 0 0; }
+.tpl-phase h2 { font-size: 1.25rem; margin: 0 0 14px; display: flex; gap: 12px; align-items: baseline; }
+.tpl-phase h2 .tpl-ph { color: var(--accent); font-size: .8rem; letter-spacing: .12em; border: 1px solid var(--accent); border-radius: 4px; padding: 2px 7px; }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.tpl-card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+.tpl-card:hover { border-color: rgba(198,167,106,.6); }
+.tpl-head { display: flex; gap: 12px; align-items: flex-start; }
+.tpl-code { font-family: ui-monospace, Consolas, monospace; color: var(--accent); font-size: .95rem; font-weight: 700; min-width: 2.2em; }
+.tpl-name { color: var(--text-primary); font-weight: 700; line-height: 1.25; margin: 0; font-size: 1.02rem; }
+.tpl-fmt { margin-left: auto; font-size: .7rem; letter-spacing: .08em; color: var(--text-muted); border: 1px solid var(--surface-border); border-radius: 4px; padding: 2px 6px; }
+.tpl-desc { color: var(--text-secondary); font-size: .9rem; line-height: 1.45; margin: 0; }
+.tpl-procs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.tpl-procs li { font-size: .76rem; color: var(--text-secondary); border: 1px solid var(--surface-border); border-radius: 4px; padding: 3px 7px; }
+.tpl-procs li.main { color: #000; background: var(--accent-light); border-color: var(--accent-light); font-weight: 600; }
+.tpl-procs a { color: inherit; text-decoration: none; }
+.tpl-procs li:hover { border-color: var(--accent); }
+.tpl-dl { margin-top: auto; padding-top: 6px; display: flex; gap: 12px; align-items: center; }
+.tpl-btn { font-size: .82rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 6px 12px; text-decoration: none; }
+.tpl-btn:hover, .tpl-btn:focus-visible { background: var(--accent); color: #000; outline: none; }
+.tpl-size { color: var(--text-muted); font-size: .76rem; }
+.tpl-other { margin: 48px 0 0; padding: 16px 18px; border: 1px solid var(--accent); border-radius: 10px; color: var(--text-secondary); font-size: .92rem; line-height: 1.5; max-width: 80ch; }
+.tpl-other p { margin: 0; }
+.tpl-other strong { color: var(--text-primary); }
+.tpl-other a, .tpl-note a { color: var(--accent-light, #e3c88e); }
+.tpl-note { margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--accent); color: var(--text-muted); font-size: .82rem; line-height: 1.5; max-width: 80ch; }
+.tpl-note strong { color: var(--text-secondary); }
+@media (max-width: 560px) { .tpl-select { min-width: 0; width: 100%; } .tpl-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/css/tema.css">
+<script src="/assets/js/tema.js"></script>
+</head>
+<body class="svc">
+<header class="svc-top"><a class="svc-brand" href="/pt/"><img src="/assets/img/ui/logo-horizontal-dark.jpg" alt="Menezes.PRO"></a><nav class="svc-nav" aria-label="Principal"><a href="/pt/#servicos">Serviços</a><a href="/pt/conhecimento/">Conhecimento</a><a href="/pt/#sobre">Sobre</a><a href="/pt/#contato">Contato</a></nav><div class="svc-tools"><nav class="svc-lang" aria-label="Idioma"><a href="/services/project-management/artifacts/" hreflang="en">EN</a><a href="/es/servicios/gestion-de-proyectos/artifacts/" hreflang="es">ES</a><a href="/pt/servicos/gestao-de-projetos/artefatos/" hreflang="pt" aria-current="true">PT</a></nav></div></header>
+
+<main class="svc-stage" data-stage>
+  <article class="svc-detail tpl">
+    <div class="tpl-hero"><div class="tpl-hero-text">
+    <p class="svc-kicker">Gestão de Projetos · Modelos</p>
+    <h1>Modelos PRINCE2</h1>
+    <p class="svc-lead">Modelos de gerenciamento de projetos baseados no PRINCE2 7, organizados por tema. Estamos adaptando-os ao estilo da menezes.PRO e logo estarão disponíveis aqui.</p>
+    </div><img class="tpl-hero-img" src="/assets/img/services/prince2-templates.jpg" width="1000" height="1000" alt="Modelos de artefatos PRINCE2 sobre a mesa de reunião da menezes.PRO"></div>
+    <div class="tpl-filters"><span class="tpl-label">Metodologia</span><div class="tpl-chips"><a class="tpl-chip" href="/pt/servicos/gestao-de-projetos/artefatos/" aria-pressed="false">PM²</a><a class="tpl-chip" href="/pt/servicos/gestao-de-projetos/prince2/" aria-pressed="true">PRINCE2</a></div></div>
+    <section class="tpl-phase"><h2>Caso de negócio e início</h2><ul class="tpl-procs"><li><a href="/assets/downloads/prince2/PRINCE2_01_Caso_de_Negocio_PT.docx">Caso de negócio</a></li><li><a href="/assets/downloads/prince2/PRINCE2_02_Mandato_del_Proyecto_PT.docx">Mandato do projeto</a></li><li><a href="/assets/downloads/prince2/PRINCE2_03_Ficha_del_Proyecto_PT.docx">Resumo do projeto</a></li><li><a href="/assets/downloads/prince2/PRINCE2_04_Ficha_del_Proyecto_version_corta_PT.docx">Resumo do projeto (versão curta)</a></li><li><a href="/assets/downloads/prince2/PRINCE2_05_Descripcion_del_Producto_PT.docx">Descrição do produto do projeto</a></li><li><a href="/assets/downloads/prince2/PRINCE2_06_Documentacion_de_Inicio_PT.docx">Documentação de iniciação do projeto</a></li></ul></section><section class="tpl-phase"><h2>Abordagens de gestão</h2><ul class="tpl-procs"><li><a href="/assets/downloads/prince2/PRINCE2_07_Enfoque_Gestion_Beneficios_PT.docx">Abordagem de gestão de benefícios</a></li><li><a href="/assets/downloads/prince2/PRINCE2_08_Enfoque_Gestion_Cambios_PT.docx">Abordagem de gestão de mudanças</a></li><li><a href="/assets/downloads/prince2/PRINCE2_09_Enfoque_Gestion_Comercial_PT.docx">Abordagem de gestão comercial</a></li><li><a href="/assets/downloads/prince2/PRINCE2_10_Enfoque_Gestion_Comunicaciones_PT.docx">Abordagem de gestão de comunicações</a></li><li><a href="/assets/downloads/prince2/PRINCE2_11_Enfoque_Gestion_Digital_Datos_PT.docx">Abordagem de gestão digital e de dados</a></li><li><a href="/assets/downloads/prince2/PRINCE2_12_Enfoque_Gestion_Incidencias_PT.docx">Abordagem de gestão de questões</a></li><li><a href="/assets/downloads/prince2/PRINCE2_13_Enfoque_Gestion_Calidad_PT.docx">Abordagem de gestão da qualidade</a></li><li><a href="/assets/downloads/prince2/PRINCE2_14_Enfoque_Gestion_Riesgos_PT.docx">Abordagem de gestão de riscos</a></li><li><a href="/assets/downloads/prince2/PRINCE2_15_Enfoque_Gestion_Sostenibilidad_PT.docx">Abordagem de gestão da sustentabilidade</a></li></ul></section><section class="tpl-phase"><h2>Planos e acompanhamento</h2><ul class="tpl-procs"><li><a href="/assets/downloads/prince2/PRINCE2_16_Plan_PT.docx">Plano</a></li><li><a href="/assets/downloads/prince2/PRINCE2_17_Informe_Punto_Control_PT.docx">Relatório de ponto de verificação</a></li><li><a href="/assets/downloads/prince2/PRINCE2_18_Informe_Destacado_PT.docx">Relatório de destaque</a></li><li><a href="/assets/downloads/prince2/PRINCE2_19_Informe_Excepcion_PT.docx">Relatório de exceção</a></li><li><a href="/assets/downloads/prince2/PRINCE2_20_Informe_Incidencia_PT.docx">Relatório de questão</a></li><li><a href="/assets/downloads/prince2/PRINCE2_21_Informe_Fin_Etapa_PT.docx">Relatório de fim de etapa</a></li><li><a href="/assets/downloads/prince2/PRINCE2_22_Informe_Fin_Proyecto_PT.docx">Relatório de fim de projeto</a></li><li><a href="/assets/downloads/prince2/PRINCE2_23_Registro_Proyecto_PT.xlsx">Registro do projeto</a></li></ul></section>
+    <div class="tpl-note"><p><strong>Origem e uso.</strong> Modelos adaptados pela menezes.PRO a partir dos modelos oficiais do PRINCE2 7. PRINCE2® é marca registrada da AXELOS Limited.</p></div>
+    <p class="svc-gloss-inline"><a href="/pt/servicos/gestao-de-projetos/">← Voltar a Gestão de Projetos</a></p>
+  </article>
+</main>
+<footer class="svc-foot"><p>© 2026 Menezes.PRO · Engenharia · Gestão de Projetos · Formação · Inteligência Digital</p></footer>
+</body>
+</html>
